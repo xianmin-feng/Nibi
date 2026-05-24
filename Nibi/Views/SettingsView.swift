@@ -21,6 +21,10 @@ struct SettingsView: View {
     @State private var showAPIKey = false
     @State private var showAPIKeyEntry = false
     @State private var apiKeyDraft = ""
+    @State private var testMilestone: StreakMilestone?
+    @State private var testDigest = false
+    @State private var testDigestResult: String?
+    @State private var testDigestLoading = false
 
     var body: some View {
         @Bindable var ai = aiService
@@ -86,27 +90,50 @@ struct SettingsView: View {
                             }
                         }
 
-                        TextEditor(text: $ai.apiKey)
-                            .font(.system(.body, design: .monospaced))
-                            .autocorrectionDisabled()
-                            .textInputAutocapitalization(.never)
-                            .scrollContentBackground(.hidden)
-                            .frame(height: 60)
-                            .padding(4)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(NibiTheme.textSecondary.opacity(0.3), lineWidth: 1)
-                            )
-                            .overlay(alignment: .topLeading) {
-                                if ai.apiKey.isEmpty {
-                                    Text(ai.provider.placeholder)
-                                        .font(.system(.body, design: .monospaced))
-                                        .foregroundStyle(NibiTheme.textSecondary.opacity(0.5))
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 12)
-                                        .allowsHitTesting(false)
-                                }
+                        HStack(spacing: 8) {
+                            if showAPIKey {
+                                TextEditor(text: $ai.apiKey)
+                                    .font(.system(.body, design: .monospaced))
+                                    .autocorrectionDisabled()
+                                    .textInputAutocapitalization(.never)
+                                    .scrollContentBackground(.hidden)
+                                    .frame(height: 60)
+                                    .padding(4)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .stroke(NibiTheme.textSecondary.opacity(0.3), lineWidth: 1)
+                                    )
+                                    .overlay(alignment: .topLeading) {
+                                        if ai.apiKey.isEmpty {
+                                            Text(ai.provider.placeholder)
+                                                .font(.system(.body, design: .monospaced))
+                                                .foregroundStyle(NibiTheme.textSecondary.opacity(0.5))
+                                                .padding(.horizontal, 8)
+                                                .padding(.vertical, 12)
+                                                .allowsHitTesting(false)
+                                        }
+                                    }
+                            } else {
+                                SecureField(ai.provider.placeholder, text: $ai.apiKey)
+                                    .font(.system(.body, design: .monospaced))
+                                    .autocorrectionDisabled()
+                                    .textInputAutocapitalization(.never)
+                                    .frame(height: 60)
+                                    .padding(4)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .stroke(NibiTheme.textSecondary.opacity(0.3), lineWidth: 1)
+                                    )
                             }
+
+                            Button {
+                                showAPIKey.toggle()
+                            } label: {
+                                Image(systemName: showAPIKey ? "eye.slash.fill" : "eye.fill")
+                                    .foregroundStyle(NibiTheme.textSecondary)
+                                    .frame(width: 30)
+                            }
+                        }
 
                         #if DEBUG
                         Button {
@@ -316,6 +343,38 @@ struct SettingsView: View {
                             }
                         }
                     }
+
+                    #if DEBUG
+                    Button {
+                        testMilestone = .sevenDays
+                    } label: {
+                        HStack(spacing: 12) {
+                            NibiIcon(name: "flame.fill", color: .orange, size: 20)
+                            VStack(alignment: .leading) {
+                                Text("Test Streak Celebration")
+                                    .foregroundStyle(NibiTheme.textPrimary)
+                                Text("Shows the 7-day milestone with confetti")
+                                    .font(.caption)
+                                    .foregroundStyle(NibiTheme.textSecondary)
+                            }
+                        }
+                    }
+
+                    Button {
+                        testDigest = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            NibiIcon(name: "sparkles", color: NibiTheme.primary, size: 20)
+                            VStack(alignment: .leading) {
+                                Text("Test Weekly Digest")
+                                    .foregroundStyle(NibiTheme.textPrimary)
+                                Text("Generates a digest from your recent data")
+                                    .font(.caption)
+                                    .foregroundStyle(NibiTheme.textSecondary)
+                            }
+                        }
+                    }
+                    #endif
                 } header: {
                     Text("Test")
                 }
@@ -419,6 +478,60 @@ struct SettingsView: View {
             .onAppear {
                 loadNotificationPrefs()
             }
+            .overlay {
+                if let milestone = testMilestone {
+                    StreakCelebrationView(milestone: milestone) {
+                        testMilestone = nil
+                    }
+                    .transition(.opacity)
+                }
+            }
+            .sheet(isPresented: $testDigest) {
+                NavigationStack {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            if testDigestLoading {
+                                HStack(spacing: 8) {
+                                    ProgressView().scaleEffect(0.8)
+                                    Text("Nibi is reviewing your week...")
+                                        .font(.system(.subheadline, design: .rounded))
+                                        .foregroundStyle(NibiTheme.textSecondary)
+                                }
+                                .padding(.top, 20)
+                            } else if let result = testDigestResult {
+                                Text(result)
+                                    .font(.system(.body, design: .rounded))
+                                    .foregroundStyle(NibiTheme.textPrimary)
+                                    .lineSpacing(4)
+                            } else if aiService.apiKey.isEmpty {
+                                Text("No API key configured. Add one in AI Configuration above.")
+                                    .font(.system(.subheadline, design: .rounded))
+                                    .foregroundStyle(NibiTheme.textSecondary)
+                            }
+                        }
+                        .padding()
+                    }
+                    .navigationTitle("Weekly Digest")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Done") { testDigest = false }
+                        }
+                    }
+                }
+                .presentationDetents([.medium])
+                .onAppear {
+                    guard !aiService.apiKey.isEmpty else { return }
+                    testDigestLoading = true
+                    testDigestResult = nil
+                    Task {
+                        let entries = store.recentEntries(days: 7)
+                        let result = await aiService.generateWeeklyDigest(entries: entries)
+                        testDigestLoading = false
+                        testDigestResult = result ?? "Could not generate digest. Check your API connection."
+                    }
+                }
+            }
             .sheet(isPresented: $showShareSheet) {
                 if let url = exportFileURL {
                     ShareSheet(activityItems: [url])
@@ -432,11 +545,11 @@ struct SettingsView: View {
                             .foregroundStyle(NibiTheme.textSecondary)
                             .padding(.horizontal)
 
-                        TextEditor(text: $apiKeyDraft)
+                        SecureField("Paste your API key", text: $apiKeyDraft)
                             .font(.system(.body, design: .monospaced))
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
-                            .frame(minHeight: 100)
+                            .frame(minHeight: 44)
                             .padding(4)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 8)

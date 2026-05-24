@@ -44,6 +44,7 @@
 		BA0000010000000000000050 /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000050 /* TrendsView.swift */; };
 		BA0000010000000000000051 /* ChatComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000051 /* ChatComponents.swift */; };
 		BA0000010000000000000052 /* DashboardHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000052 /* DashboardHelpers.swift */; };
+		BA0000010000000000000060 /* NibiIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000060 /* NibiIntents.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -86,6 +87,7 @@
 		FA0000010000000000000050 /* TrendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendsView.swift; sourceTree = "<group>"; };
 		FA0000010000000000000051 /* ChatComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatComponents.swift; sourceTree = "<group>"; };
 		FA0000010000000000000052 /* DashboardHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHelpers.swift; sourceTree = "<group>"; };
+		FA0000010000000000000060 /* NibiIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiIntents.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -164,6 +166,7 @@
 				FA0000010000000000000025 /* DataExportService.swift */,
 				FA0000010000000000000026 /* RoutineStore.swift */,
 				FA0000010000000000000031 /* AppearanceManager.swift */,
+				FA0000010000000000000060 /* NibiIntents.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -313,6 +316,7 @@
 				BA0000010000000000000050 /* TrendsView.swift in Sources */,
 				BA0000010000000000000051 /* ChatComponents.swift in Sources */,
 				BA0000010000000000000052 /* DashboardHelpers.swift in Sources */,
+				BA0000010000000000000060 /* NibiIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -452,7 +456,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Nibi;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate to provide personalized wellness insights and track your daily health.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate, steps, sleep, exercise time, and mindful minutes to automatically track your daily wellness.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Nibi does not write health data.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -484,7 +488,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Nibi;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate to provide personalized wellness insights and track your daily health.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate, steps, sleep, exercise time, and mindful minutes to automatically track your daily wellness.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Nibi does not write health data.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

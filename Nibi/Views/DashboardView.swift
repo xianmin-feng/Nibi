@@ -49,6 +49,7 @@ struct DashboardView: View {
     @Environment(WellnessStore.self) private var store
     @Environment(HeartRateService.self) private var heartRateService
     @Environment(CustomCardStore.self) private var customCardStore
+    @Environment(AIService.self) private var aiService
     @State private var showChat = false
     @State private var cardOrder: [CardSlot] = DashboardView.loadCardOrder()
     @State private var draggingCard: CardSlot?
@@ -63,6 +64,10 @@ struct DashboardView: View {
     @State private var dailyIntention: String = ""
     @State private var isEditingIntention = false
     @State private var showBadges = false
+    @State private var celebratingMilestone: StreakMilestone?
+    @State private var weeklyDigest: String?
+    @State private var isLoadingDigest = false
+    @State private var digestExpanded = false
 
     private var sel: WellnessEntry {
         let _ = store.dataVersion
@@ -95,9 +100,13 @@ struct DashboardView: View {
                     if store.currentStreak > 1 {
                         streakBanner
                     }
+                    if store.isSelectedDateToday {
+                        weeklyDigestCard
+                    }
                     badgesSection
                     weeklyScoreChart
                     TrendsSectionView()
+                    wellnessResourcesSection
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
@@ -134,6 +143,14 @@ struct DashboardView: View {
             }
             .sheet(isPresented: $showBadges) {
                 AllBadgesView(streak: store.currentStreak, entry: sel, store: store)
+            }
+            .overlay {
+                if let milestone = celebratingMilestone {
+                    StreakCelebrationView(milestone: milestone) {
+                        celebratingMilestone = nil
+                    }
+                    .transition(.opacity)
+                }
             }
             .overlay(alignment: .bottom) {
                 if let message = toastMessage {
@@ -933,15 +950,24 @@ struct DashboardView: View {
     // MARK: - Streak
 
     private var streakBanner: some View {
-        HStack(spacing: 12) {
+        let streak = store.currentStreak
+        let milestone = StreakMilestone(streak: streak)
+
+        return HStack(spacing: 12) {
             NibiIcon(name: "flame.fill", color: .orange, size: 28)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(store.currentStreak)-day streak!")
-                    .font(.system(.headline, design: .rounded))
-                    .foregroundStyle(NibiTheme.textPrimary)
+                if let milestone {
+                    Text(milestone.title)
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(NibiTheme.textPrimary)
+                } else {
+                    Text("\(streak)-day streak!")
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(NibiTheme.textPrimary)
+                }
 
-                Text("Keep the momentum going")
+                Text(milestone?.subtitle ?? "Keep the momentum going")
                     .font(.caption)
                     .foregroundStyle(NibiTheme.textSecondary)
             }
@@ -951,12 +977,193 @@ struct DashboardView: View {
         .padding(16)
         .background(
             LinearGradient(
-                colors: [Color.orange.opacity(0.12), Color.yellow.opacity(0.08)],
+                colors: milestone != nil
+                    ? [Color.orange.opacity(0.18), Color.yellow.opacity(0.14)]
+                    : [Color.orange.opacity(0.12), Color.yellow.opacity(0.08)],
                 startPoint: .leading,
                 endPoint: .trailing
             )
         )
         .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerMD, style: .continuous))
+        .onAppear {
+            checkStreakCelebration()
+        }
+    }
+
+    private func checkStreakCelebration() {
+        let streak = store.currentStreak
+        guard let milestone = StreakMilestone(streak: streak) else { return }
+        let key = milestone.celebratedKey
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        // Small delay so the dashboard finishes rendering first
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            celebratingMilestone = milestone
+        }
+    }
+
+    // MARK: - Weekly Digest
+
+    private var weeklyDigestCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                withAnimation(.spring(duration: 0.3)) {
+                    digestExpanded.toggle()
+                }
+                if digestExpanded && weeklyDigest == nil && !isLoadingDigest {
+                    loadDigest()
+                }
+            } label: {
+                HStack(spacing: 10) {
+                    NibiIcon(name: "sparkles", color: NibiTheme.primary, size: 22)
+
+                    Text("Weekly Digest")
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(NibiTheme.textPrimary)
+
+                    Spacer()
+
+                    Image(systemName: "chevron.right")
+                        .font(.caption.bold())
+                        .foregroundStyle(NibiTheme.textSecondary)
+                        .rotationEffect(.degrees(digestExpanded ? 90 : 0))
+                }
+            }
+
+            if digestExpanded {
+                if isLoadingDigest {
+                    HStack(spacing: 8) {
+                        ProgressView().scaleEffect(0.8)
+                        Text("Nibi is reviewing your week...")
+                            .font(.system(.caption, design: .rounded))
+                            .foregroundStyle(NibiTheme.textSecondary)
+                    }
+                    .padding(.vertical, 4)
+                } else if let digest = weeklyDigest {
+                    Text(digest)
+                        .font(.system(.subheadline, design: .rounded))
+                        .foregroundStyle(NibiTheme.textPrimary)
+                        .lineSpacing(4)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+
+                    Button {
+                        loadDigest()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "arrow.clockwise")
+                                .font(.caption2)
+                            Text("Refresh")
+                                .font(.system(.caption, design: .rounded))
+                        }
+                        .foregroundStyle(NibiTheme.primary)
+                    }
+                } else if aiService.apiKey.isEmpty {
+                    Text("Add an AI provider in Settings to unlock your weekly digest.")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(NibiTheme.textSecondary)
+                } else {
+                    Text("No data from this week yet. Check back after a few days of tracking.")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(NibiTheme.textSecondary)
+                }
+            }
+        }
+        .padding(16)
+        .background(NibiTheme.surface)
+        .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerMD, style: .continuous))
+        .shadow(color: Color("NibiCardShadow"), radius: 4, y: 2)
+        .onAppear {
+            loadCachedDigest()
+        }
+    }
+
+    private func loadDigest() {
+        let entries = store.recentEntries(days: 7)
+        guard !entries.isEmpty else { return }
+
+        isLoadingDigest = true
+        Task {
+            let result = await aiService.generateWeeklyDigest(entries: entries)
+            isLoadingDigest = false
+            if let result {
+                weeklyDigest = result
+                cacheDigest(result)
+            }
+        }
+    }
+
+    private func cacheDigest(_ text: String) {
+        let weekKey = digestCacheKey()
+        UserDefaults.standard.set(text, forKey: weekKey)
+    }
+
+    private func loadCachedDigest() {
+        let weekKey = digestCacheKey()
+        weeklyDigest = UserDefaults.standard.string(forKey: weekKey)
+    }
+
+    /// Cache key based on ISO week number so digest refreshes each week.
+    private func digestCacheKey() -> String {
+        let week = Calendar.current.component(.weekOfYear, from: Date())
+        let year = Calendar.current.component(.yearForWeekOfYear, from: Date())
+        return "nibi_digest_\(year)_w\(week)"
+    }
+
+    // MARK: - Wellness Resources
+
+    private var wellnessResourcesSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Learn & Listen")
+                .font(.system(.headline, design: .rounded))
+                .foregroundStyle(NibiTheme.textPrimary)
+
+            ForEach(WellnessResource.todaysPicks) { resource in
+                Link(destination: resource.url) {
+                    HStack(spacing: 12) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(resource.color.opacity(0.12))
+                                .frame(width: 44, height: 44)
+                            Image(systemName: resource.icon)
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundStyle(resource.color)
+                        }
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            HStack(spacing: 6) {
+                                Text(resource.badge)
+                                    .font(.system(size: 9, weight: .bold, design: .rounded))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(resource.color, in: Capsule())
+
+                                Text(resource.title)
+                                    .font(.system(.subheadline, design: .rounded).bold())
+                                    .foregroundStyle(NibiTheme.textPrimary)
+                                    .lineLimit(1)
+                            }
+
+                            Text(resource.subtitle)
+                                .font(.system(.caption, design: .rounded))
+                                .foregroundStyle(NibiTheme.textSecondary)
+                                .lineLimit(2)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: "arrow.up.right")
+                            .font(.caption.bold())
+                            .foregroundStyle(NibiTheme.textSecondary.opacity(0.5))
+                    }
+                    .padding(12)
+                    .background(NibiTheme.surface)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .shadow(color: Color("NibiCardShadow"), radius: 2, y: 1)
+                }
+            }
+        }
+        .padding(.vertical, 4)
     }
 
     // MARK: - Weekly Score Chart

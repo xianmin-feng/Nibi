@@ -396,6 +396,92 @@ final class AIService {
         }
     }
 
+    // MARK: - Weekly Digest
+
+    func generateWeeklyDigest(entries: [WellnessEntry]) async -> String? {
+        guard !apiKey.isEmpty else { return nil }
+
+        let summary = buildDigestSummary(entries: entries)
+        let prompt = """
+        You are Nibi, a warm wellness companion. Based on the user's past 7 days of data below, write a short weekly digest (3-5 sentences max). Include:
+        1. An encouraging observation about their best trend
+        2. One area that could use attention (be gentle, not critical)
+        3. One specific, actionable suggestion for the coming week
+
+        Keep it conversational, warm, and concise. No bullet points or headers — just natural sentences.
+
+        Weekly data:
+        \(summary)
+        """
+
+        do {
+            let result = try await callLLM(userMessage: prompt, context: "", history: [])
+            return result
+        } catch {
+            #if DEBUG
+            print("[Nibi AI] Digest error: \(error)")
+            #endif
+            return nil
+        }
+    }
+
+    private func buildDigestSummary(entries: [WellnessEntry]) -> String {
+        guard !entries.isEmpty else { return "No data logged this week." }
+
+        var lines: [String] = []
+        let scored = entries.filter { $0.wellnessScore > 0 }
+        let scores = scored.map(\.wellnessScore)
+
+        if !scores.isEmpty {
+            let avg = scores.reduce(0, +) / scores.count
+            let best = scores.max() ?? 0
+            let worst = scores.min() ?? 0
+            lines.append("Average wellness score: \(avg)/100 (best: \(best), lowest: \(worst))")
+            lines.append("Days with data: \(scored.count)/7")
+        }
+
+        let moods = entries.compactMap(\.moodType)
+        if !moods.isEmpty {
+            let moodCounts = Dictionary(grouping: moods, by: \.label).mapValues(\.count)
+            let moodSummary = moodCounts.sorted { $0.value > $1.value }.map { "\($0.key): \($0.value)d" }
+            lines.append("Moods: \(moodSummary.joined(separator: ", "))")
+        }
+
+        let totalWater = entries.reduce(0) { $0 + $1.waterGlasses }
+        let totalMovement = entries.reduce(0) { $0 + $1.movementMinutes }
+        let totalSleep = entries.reduce(0.0) { $0 + $1.sleepHours }
+        let totalMeditation = entries.reduce(0) { $0 + $1.meditationMinutes }
+        let daysWithData = max(scored.count, 1)
+
+        lines.append("Avg water: \(totalWater / daysWithData)/\(WellnessEntry.waterGoal) glasses/day")
+        lines.append("Avg movement: \(totalMovement / daysWithData)/\(WellnessEntry.movementGoal) min/day")
+        if totalSleep > 0 {
+            lines.append("Avg sleep: \(String(format: "%.1f", totalSleep / Double(daysWithData)))/\(String(format: "%.0f", WellnessEntry.sleepGoal))h/night")
+        }
+
+        let stressEntries = entries.filter { $0.stressLevel > 0 }
+        if !stressEntries.isEmpty {
+            let avgStress = stressEntries.reduce(0.0) { $0 + $1.stressLevel } / Double(stressEntries.count)
+            lines.append("Avg stress: \(String(format: "%.1f", avgStress))/10")
+        }
+
+        if totalMeditation > 0 {
+            lines.append("Total meditation: \(totalMeditation) min")
+        }
+
+        // Day-by-day scores for trend
+        let dayScores = entries.compactMap { entry -> String? in
+            guard entry.wellnessScore > 0 else { return nil }
+            let day = WellnessEntry.keyFor(entry.date)
+            return "\(day): \(entry.wellnessScore)"
+        }
+        if !dayScores.isEmpty {
+            lines.append("Daily scores: \(dayScores.joined(separator: ", "))")
+        }
+
+        return lines.joined(separator: "\n")
+    }
+
     // MARK: - LLM API (multi-provider)
 
     private func callLLM(

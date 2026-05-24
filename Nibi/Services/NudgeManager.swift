@@ -8,6 +8,79 @@ final class NudgeManager {
     // Hours when break reminders fire (every 2 hours during waking time)
     private let breakHours = [9, 11, 13, 15, 17, 19]
 
+    // MARK: - Engagement Tracking
+
+    private let engagementKey = "nibi_nudge_engagement"
+
+    /// Record that the user engaged with the app after a nudge category was delivered.
+    /// Call this from the notification delegate or when the app becomes active.
+    func recordEngagement(for category: NudgeCategory) {
+        var history = loadEngagement()
+        var entries = history[category.rawValue] ?? []
+        entries.append(NudgeEvent(date: Date(), engaged: true))
+        // Keep last 30 events per category
+        if entries.count > 30 { entries = Array(entries.suffix(30)) }
+        history[category.rawValue] = entries
+        saveEngagement(history)
+    }
+
+    /// Record that a nudge was delivered (called when scheduling fires).
+    func recordDelivery(for category: NudgeCategory) {
+        var history = loadEngagement()
+        var entries = history[category.rawValue] ?? []
+        entries.append(NudgeEvent(date: Date(), engaged: false))
+        if entries.count > 30 { entries = Array(entries.suffix(30)) }
+        history[category.rawValue] = entries
+        saveEngagement(history)
+    }
+
+    /// Engagement rate for a category over the last N events (0.0–1.0).
+    /// Returns 1.0 if no history (give benefit of the doubt to new users).
+    func engagementRate(for category: NudgeCategory, last n: Int = 14) -> Double {
+        let history = loadEngagement()
+        guard let entries = history[category.rawValue], !entries.isEmpty else { return 1.0 }
+        let recent = entries.suffix(n)
+        let engaged = recent.filter(\.engaged).count
+        return Double(engaged) / Double(recent.count)
+    }
+
+    // MARK: - Today's Progress Check
+
+    /// Returns which nudge categories should be skipped because the user already met their goal today.
+    func categoriesWithGoalsMet() -> Set<NudgeCategory> {
+        var met = Set<NudgeCategory>()
+        let defaults = UserDefaults(suiteName: "group.com.nibi.app") ?? .standard
+
+        // Read widget data which is synced from WellnessStore on every save
+        if let data = defaults.data(forKey: "nibi_widget_data"),
+           let widget = try? JSONDecoder().decode(WidgetData.self, from: data) {
+            if widget.waterGlasses >= widget.waterGoal {
+                met.insert(.hydration)
+            }
+        }
+
+        return met
+    }
+
+    /// Determines which hours to schedule for a category based on engagement.
+    /// Low engagement (<25%) → schedule only 2 nudges/day instead of 6.
+    /// Medium engagement (25-60%) → schedule 4 nudges/day.
+    /// High engagement (>60%) → schedule all 6.
+    func activeHours(for category: NudgeCategory) -> [Int] {
+        let rate = engagementRate(for: category)
+        if rate < 0.25 {
+            // Low engagement: only midday nudges
+            return [11, 15]
+        } else if rate < 0.6 {
+            // Medium: skip early and late
+            return [9, 13, 15, 17]
+        } else {
+            return breakHours
+        }
+    }
+
+    // MARK: - Public API
+
     func requestPermissionAndSchedule(
         checkInEnabled: Bool = true,
         hydrationEnabled: Bool = true,
@@ -49,13 +122,15 @@ final class NudgeManager {
             DispatchQueue.main.async {
                 center.removeAllPendingNotificationRequests()
 
+                let goalsMet = self.categoriesWithGoalsMet()
+
                 if checkInEnabled {
                     self.scheduleMorningCheckIn()
                 }
-                if hydrationEnabled {
+                if hydrationEnabled && !goalsMet.contains(.hydration) {
                     self.scheduleHydrationReminders()
                 }
-                if movementEnabled {
+                if movementEnabled && !goalsMet.contains(.movement) {
                     self.scheduleMovementReminders()
                 }
                 if breakEnabled {
@@ -93,13 +168,14 @@ final class NudgeManager {
         UNUserNotificationCenter.current().add(request)
     }
 
-    // MARK: - Private
+    // MARK: - Private Scheduling
 
     private func scheduleMorningCheckIn() {
         let content = UNMutableNotificationContent()
         content.title = "Good morning!"
         content.body = "Nibi here — ready for a quick check-in? How are you feeling today?"
         content.sound = .default
+        content.categoryIdentifier = NudgeCategory.checkIn.rawValue
 
         let savedHour = UserDefaults.standard.integer(forKey: "nibi_checkin_hour")
         let savedMinute = UserDefaults.standard.integer(forKey: "nibi_checkin_minute")
@@ -122,11 +198,14 @@ final class NudgeManager {
             "Staying hydrated keeps your mind sharp. Grab some water!"
         ]
 
-        for (index, hour) in breakHours.enumerated() {
+        let hours = activeHours(for: .hydration)
+        for hour in hours {
+            let index = breakHours.firstIndex(of: hour) ?? 0
             let content = UNMutableNotificationContent()
             content.title = "Hydration Nudge"
-            content.body = messages[index]
+            content.body = messages[index % messages.count]
             content.sound = .default
+            content.categoryIdentifier = NudgeCategory.hydration.rawValue
 
             var dateComponents = DateComponents()
             dateComponents.hour = hour
@@ -148,11 +227,14 @@ final class NudgeManager {
             "Sitting too long isn't great for you. Time for a quick move!"
         ]
 
-        for (index, hour) in breakHours.enumerated() {
+        let hours = activeHours(for: .movement)
+        for hour in hours {
+            let index = breakHours.firstIndex(of: hour) ?? 0
             let content = UNMutableNotificationContent()
             content.title = "Stand Up & Move"
-            content.body = messages[index]
+            content.body = messages[index % messages.count]
             content.sound = .default
+            content.categoryIdentifier = NudgeCategory.movement.rawValue
 
             var dateComponents = DateComponents()
             dateComponents.hour = hour
@@ -174,11 +256,14 @@ final class NudgeManager {
             "Two hours in -- you've earned a break. Just 5 minutes can make a big difference."
         ]
 
-        for (index, hour) in breakHours.enumerated() {
+        let hours = activeHours(for: .breaks)
+        for hour in hours {
+            let index = breakHours.firstIndex(of: hour) ?? 0
             let content = UNMutableNotificationContent()
             content.title = "5-Minute Break"
-            content.body = messages[index]
+            content.body = messages[index % messages.count]
             content.sound = .default
+            content.categoryIdentifier = NudgeCategory.breaks.rawValue
 
             var dateComponents = DateComponents()
             dateComponents.hour = hour
@@ -195,6 +280,7 @@ final class NudgeManager {
         content.title = "Wind-down time"
         content.body = "Nice work today. Consider putting screens away soon -- restful sleep starts now."
         content.sound = .default
+        content.categoryIdentifier = NudgeCategory.evening.rawValue
 
         var dateComponents = DateComponents()
         dateComponents.hour = 21
@@ -204,4 +290,52 @@ final class NudgeManager {
         let request = UNNotificationRequest(identifier: "nibi.evening", content: content, trigger: trigger)
         UNUserNotificationCenter.current().add(request)
     }
+
+    // MARK: - Engagement Persistence
+
+    private func loadEngagement() -> [String: [NudgeEvent]] {
+        guard let data = UserDefaults.standard.data(forKey: engagementKey),
+              let history = try? JSONDecoder().decode([String: [NudgeEvent]].self, from: data) else {
+            return [:]
+        }
+        return history
+    }
+
+    private func saveEngagement(_ history: [String: [NudgeEvent]]) {
+        if let data = try? JSONEncoder().encode(history) {
+            UserDefaults.standard.set(data, forKey: engagementKey)
+        }
+    }
+}
+
+// MARK: - Supporting Types
+
+enum NudgeCategory: String, CaseIterable {
+    case checkIn = "nibi.checkin"
+    case hydration = "nibi.hydration"
+    case movement = "nibi.movement"
+    case breaks = "nibi.breaks"
+    case evening = "nibi.evening"
+
+    init?(fromIdentifier id: String) {
+        switch id {
+        case _ where id.contains("morning"), NudgeCategory.checkIn.rawValue:
+            self = .checkIn
+        case _ where id.contains("water"), NudgeCategory.hydration.rawValue:
+            self = .hydration
+        case _ where id.contains("movement"), NudgeCategory.movement.rawValue:
+            self = .movement
+        case _ where id.contains("break"), NudgeCategory.breaks.rawValue:
+            self = .breaks
+        case _ where id.contains("evening"), NudgeCategory.evening.rawValue:
+            self = .evening
+        default:
+            return nil
+        }
+    }
+}
+
+struct NudgeEvent: Codable {
+    let date: Date
+    let engaged: Bool
 }

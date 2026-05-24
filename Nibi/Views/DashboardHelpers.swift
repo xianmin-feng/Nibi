@@ -1,5 +1,95 @@
 import SwiftUI
 
+// MARK: - Wellness Resources
+
+struct WellnessResource: Identifiable {
+    let id = UUID()
+    let title: String
+    let subtitle: String
+    let badge: String
+    let icon: String
+    let color: Color
+    let url: URL
+
+    static let featured: [WellnessResource] = [
+        WellnessResource(
+            title: "The 30-30-3 Rule",
+            subtitle: "30g protein, 30g fiber, 3 servings of probiotics daily for gut health and energy.",
+            badge: "NUTRITION",
+            icon: "leaf.fill",
+            color: Color(hex: "6DD5B8"),
+            url: URL(string: "https://www.healthline.com/nutrition/high-fiber-diet-plan")!
+        ),
+        WellnessResource(
+            title: "Huberman Lab: Sleep Toolkit",
+            subtitle: "Science-backed protocols for optimizing sleep quality and morning energy.",
+            badge: "PODCAST",
+            icon: "headphones",
+            color: Color(hex: "7C9EF7"),
+            url: URL(string: "https://www.hubermanlab.com/newsletter/toolkit-for-sleep")!
+        ),
+        WellnessResource(
+            title: "The Glucose Goddess Method",
+            subtitle: "Simple food hacks to steady blood sugar — more energy, fewer cravings.",
+            badge: "ARTICLE",
+            icon: "chart.line.uptrend.xyaxis",
+            color: Color(hex: "FFB347"),
+            url: URL(string: "https://www.glucosegoddess.com/the-method")!
+        ),
+        WellnessResource(
+            title: "4-7-8 Breathing Explained",
+            subtitle: "Why the breathing technique in Nibi's Breathe tab works for anxiety and sleep.",
+            badge: "GUIDE",
+            icon: "wind",
+            color: Color(hex: "A78BFA"),
+            url: URL(string: "https://www.healthline.com/health/4-7-8-breathing")!
+        ),
+        WellnessResource(
+            title: "Feel Better, Live More",
+            subtitle: "Dr. Rangan Chatterjee's podcast on the four pillars: relax, eat, move, sleep.",
+            badge: "PODCAST",
+            icon: "headphones",
+            color: Color(hex: "F472B6"),
+            url: URL(string: "https://drchatterjee.com/podcast/")!
+        ),
+        WellnessResource(
+            title: "10-Minute Morning Stretch",
+            subtitle: "A quick daily routine to wake up your body and reduce stiffness.",
+            badge: "VIDEO",
+            icon: "figure.cooldown",
+            color: Color(hex: "FB923C"),
+            url: URL(string: "https://www.youtube.com/watch?v=4pKly2JojMw")!
+        ),
+        WellnessResource(
+            title: "Why You Need Probiotics",
+            subtitle: "How fermented foods and good bacteria support digestion, mood, and immunity.",
+            badge: "NUTRITION",
+            icon: "leaf.fill",
+            color: Color(hex: "6DD5B8"),
+            url: URL(string: "https://www.healthline.com/nutrition/probiotics-101")!
+        ),
+        WellnessResource(
+            title: "The Daily Stoic",
+            subtitle: "Short daily reflections on resilience, focus, and living with intention.",
+            badge: "PODCAST",
+            icon: "headphones",
+            color: Color(hex: "7C9EF7"),
+            url: URL(string: "https://dailystoic.com/podcast/")!
+        ),
+    ]
+
+    /// Returns 3 resources for today, rotating daily so content feels fresh.
+    static var todaysPicks: [WellnessResource] {
+        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
+        let startIndex = (dayOfYear * 3) % featured.count
+        var picks: [WellnessResource] = []
+        for i in 0..<3 {
+            picks.append(featured[(startIndex + i) % featured.count])
+        }
+        return picks
+    }
+}
+
 // MARK: - DayScore (used by weekly chart)
 
 struct DayScore {
@@ -167,6 +257,246 @@ struct HeartBeatIcon: View {
             ) {
                 phase2 = true
             }
+        }
+    }
+}
+
+// MARK: - Streak Milestones
+
+enum StreakMilestone {
+    case sevenDays
+    case fourteenDays
+    case thirtyDays
+    case sixtyDays
+    case hundredDays
+
+    init?(streak: Int) {
+        switch streak {
+        case 7: self = .sevenDays
+        case 14: self = .fourteenDays
+        case 30: self = .thirtyDays
+        case 60: self = .sixtyDays
+        case 100: self = .hundredDays
+        default: return nil
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .sevenDays: "1 Week Streak!"
+        case .fourteenDays: "2 Week Streak!"
+        case .thirtyDays: "30 Day Streak!"
+        case .sixtyDays: "60 Day Streak!"
+        case .hundredDays: "100 Day Streak!"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .sevenDays: "A whole week of showing up for yourself."
+        case .fourteenDays: "Two weeks strong. You're building real habits."
+        case .thirtyDays: "A full month! This is who you are now."
+        case .sixtyDays: "60 days of dedication. Truly inspiring."
+        case .hundredDays: "Triple digits! You're unstoppable."
+        }
+    }
+
+    var nibiEyeScale: CGFloat {
+        switch self {
+        case .sevenDays: 1.2
+        case .fourteenDays: 1.3
+        case .thirtyDays: 1.4
+        case .sixtyDays: 1.5
+        case .hundredDays: 1.6
+        }
+    }
+
+    /// Key for tracking whether we already celebrated this milestone.
+    var celebratedKey: String {
+        "nibi_streak_celebrated_\(title.filter(\.isNumber))"
+    }
+}
+
+// MARK: - Confetti View
+
+struct ConfettiView: View {
+    let colors: [Color] = [
+        .red, .orange, .yellow, .green, .blue, .purple, .pink,
+        Color(hex: "FFD166"), Color(hex: "6DD5B8"), Color(hex: "A8D8FF"),
+    ]
+
+    @State private var particles: [ConfettiParticle] = []
+    @State private var animating = false
+
+    var body: some View {
+        ZStack {
+            ForEach(particles) { particle in
+                ConfettiPiece(particle: particle, animating: animating)
+            }
+        }
+        .allowsHitTesting(false)
+        .onAppear {
+            particles = (0..<60).map { _ in
+                ConfettiParticle(
+                    color: colors.randomElement()!,
+                    x: CGFloat.random(in: 0...1),
+                    delay: Double.random(in: 0...0.4),
+                    speed: Double.random(in: 1.5...3.0),
+                    spin: Double.random(in: 200...720),
+                    shape: ConfettiShape.allCases.randomElement()!
+                )
+            }
+            withAnimation {
+                animating = true
+            }
+        }
+    }
+}
+
+enum ConfettiShape: CaseIterable {
+    case circle, rectangle, strip
+}
+
+struct ConfettiParticle: Identifiable {
+    let id = UUID()
+    let color: Color
+    let x: CGFloat
+    let delay: Double
+    let speed: Double
+    let spin: Double
+    let shape: ConfettiShape
+}
+
+private struct ConfettiPiece: View {
+    let particle: ConfettiParticle
+    let animating: Bool
+
+    @State private var yOffset: CGFloat = -60
+    @State private var rotation: Double = 0
+    @State private var opacity: Double = 1
+
+    var body: some View {
+        GeometryReader { geo in
+            confettiShape
+                .foregroundStyle(particle.color)
+                .rotationEffect(.degrees(rotation))
+                .opacity(opacity)
+                .position(
+                    x: geo.size.width * particle.x + CGFloat.random(in: -20...20),
+                    y: yOffset
+                )
+                .onAppear {
+                    withAnimation(
+                        .easeOut(duration: particle.speed)
+                        .delay(particle.delay)
+                    ) {
+                        yOffset = geo.size.height + 40
+                        rotation = particle.spin
+                        opacity = 0
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder
+    private var confettiShape: some View {
+        switch particle.shape {
+        case .circle:
+            Circle().frame(width: 8, height: 8)
+        case .rectangle:
+            RoundedRectangle(cornerRadius: 1).frame(width: 10, height: 7)
+        case .strip:
+            Capsule().frame(width: 4, height: 14)
+        }
+    }
+}
+
+// MARK: - Streak Celebration Overlay
+
+struct StreakCelebrationView: View {
+    let milestone: StreakMilestone
+    let onDismiss: () -> Void
+
+    @State private var showContent = false
+    @State private var showConfetti = false
+    @State private var avatarScale: CGFloat = 0.5
+    @State private var avatarGlow = false
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(showContent ? 0.4 : 0)
+                .ignoresSafeArea()
+                .onTapGesture { dismiss() }
+
+            VStack(spacing: 24) {
+                // Nibi avatar with excited reaction
+                ZStack {
+                    Circle()
+                        .fill(NibiTheme.primary.opacity(avatarGlow ? 0.3 : 0.1))
+                        .frame(width: 130, height: 130)
+                        .scaleEffect(avatarGlow ? 1.2 : 1.0)
+
+                    NibiAvatarView(size: 100, mood: .great)
+                        .scaleEffect(avatarScale)
+                }
+
+                VStack(spacing: 8) {
+                    Text(milestone.title)
+                        .font(.system(.title, design: .rounded).bold())
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                        .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
+
+                    Text(milestone.subtitle)
+                        .font(.system(.body, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.85))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 32)
+                        .shadow(color: .black.opacity(0.3), radius: 4, y: 2)
+                }
+
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Keep Going!")
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 32)
+                        .padding(.vertical, 14)
+                        .background(NibiTheme.primary, in: Capsule())
+                }
+                .padding(.top, 8)
+            }
+            .scaleEffect(showContent ? 1 : 0.8)
+            .opacity(showContent ? 1 : 0)
+
+            if showConfetti {
+                ConfettiView()
+                    .ignoresSafeArea()
+            }
+        }
+        .onAppear {
+            withAnimation(.spring(duration: 0.5)) {
+                showContent = true
+                avatarScale = milestone.nibiEyeScale
+            }
+            withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) {
+                avatarGlow = true
+            }
+            // Slight delay before confetti
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                showConfetti = true
+            }
+        }
+    }
+
+    private func dismiss() {
+        withAnimation(.easeOut(duration: 0.25)) {
+            showContent = false
+            showConfetti = false
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            onDismiss()
         }
     }
 }
