@@ -8,3 +8,6 @@ Key.rtf
 # Xcode user data
 xcuserdata/
 *.xcuserstate
+
+# Claude Code local settings
+.claude/settings.local.json
