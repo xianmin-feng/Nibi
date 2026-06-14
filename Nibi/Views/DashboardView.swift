@@ -17,7 +17,7 @@ private class DragEndDetector {
 private nonisolated(unsafe) var kDragDetectorKey: UInt8 = 0
 
 enum WellnessCardID: String, CaseIterable, Identifiable, Codable {
-    case hydration, movement, sleep, stress, heartRate, nutrition
+    case hydration, movement, sleep, stress, nutrition
     var id: String { rawValue }
 }
 
@@ -68,6 +68,10 @@ struct DashboardView: View {
     @State private var weeklyDigest: String?
     @State private var isLoadingDigest = false
     @State private var digestExpanded = false
+    @State private var showCatchUp = false
+    @State private var showQuickLog = false
+    @State private var showWeightLog = false
+    @State private var moreWellnessExpanded = false
 
     private var sel: WellnessEntry {
         let _ = store.dataVersion
@@ -87,17 +91,22 @@ struct DashboardView: View {
                         dailyIntentionView
                     }
                     DateStripView()
+                    if store.isSelectedDateToday && missedDaysCount > 0 {
+                        catchUpPill
+                    }
                     if checkedIn || sel.wellnessScore > 0 {
                         wellnessSummaryCard
                     } else if store.isSelectedDateToday {
                         checkInPrompt
                     }
+                    weightSection
                     if heartRateService.latestBPM != nil && store.isSelectedDateToday {
                         heartRateBanner
                     }
                     wellnessGrid
+                    moreWellnessSection
                     MyRoutineView()
-                    if store.currentStreak > 1 {
+                    if store.currentStreak >= 1 {
                         streakBanner
                     }
                     if store.isSelectedDateToday {
@@ -144,6 +153,17 @@ struct DashboardView: View {
             .sheet(isPresented: $showBadges) {
                 AllBadgesView(streak: store.currentStreak, entry: sel, store: store)
             }
+            .sheet(isPresented: $showCatchUp) {
+                CatchUpSheet(store: store)
+            }
+            .sheet(isPresented: $showQuickLog) {
+                QuickLogSheet(store: store)
+                    .presentationDetents([.large])
+            }
+            .sheet(isPresented: $showWeightLog) {
+                WeightLogSheet(store: store)
+                    .presentationDetents([.medium, .large])
+            }
             .overlay {
                 if let milestone = celebratingMilestone {
                     StreakCelebrationView(milestone: milestone) {
@@ -159,7 +179,20 @@ struct DashboardView: View {
                         .padding(.bottom, 90)
                 }
             }
+            .onChange(of: loggedCoreCount) { oldValue, newValue in
+                if oldValue < 5 && newValue == 5 && store.isSelectedDateToday {
+                    triggerCompletionCelebration()
+                }
+            }
         }
+    }
+
+    private func triggerCompletionCelebration() {
+        let key = "nibi_completion_celebrated_\(WellnessEntry.keyFor(Date()))"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        showToast("All 5 logged today — nice work!")
     }
 
     // MARK: - Toast
@@ -470,9 +503,18 @@ struct DashboardView: View {
                 }
 
                 if sel.wellnessScore > 0 {
-                    Text(sel.scoreLabel + " — \(sel.wellnessScore)/100")
-                        .font(.system(.subheadline, design: .rounded).bold())
-                        .foregroundStyle(summaryAccentColor)
+                    HStack(spacing: 8) {
+                        Text(sel.scoreLabel + " — \(sel.wellnessScore)/100")
+                            .font(.system(.subheadline, design: .rounded).bold())
+                            .foregroundStyle(summaryAccentColor)
+                        if let delta = scoreDelta {
+                            scoreDeltaBadge(delta)
+                        }
+                    }
+                }
+
+                if store.isSelectedDateToday {
+                    completionProgressBadge
                 }
 
                 if let mood = sel.moodType {
@@ -497,6 +539,68 @@ struct DashboardView: View {
             )
         )
         .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerMD, style: .continuous))
+    }
+
+    /// Wellness score for the most recent prior day that has any data (typically yesterday).
+    /// Returns nil when no scored day exists before the selected date.
+    private var previousDayScore: Int? {
+        let _ = store.dataVersion
+        let calendar = Calendar.current
+        guard let yesterday = calendar.date(byAdding: .day, value: -1, to: store.selectedDate) else { return nil }
+        let entry = store.entry(for: yesterday)
+        return entry.wellnessScore > 0 ? entry.wellnessScore : nil
+    }
+
+    private var scoreDelta: Int? {
+        guard sel.wellnessScore > 0, let prior = previousDayScore else { return nil }
+        return sel.wellnessScore - prior
+    }
+
+    private func scoreDeltaBadge(_ delta: Int) -> some View {
+        let color: Color = delta > 0
+            ? NibiTheme.accent
+            : (delta < 0 ? Color(hex: "EF6461") : NibiTheme.textSecondary)
+        let icon: String = delta > 0 ? "arrow.up" : (delta < 0 ? "arrow.down" : "minus")
+        let label: String = delta == 0 ? "same" : "\(abs(delta))"
+        return HStack(spacing: 3) {
+            Image(systemName: icon)
+                .font(.system(size: 9, weight: .bold))
+            Text(label)
+                .font(.system(.caption2, design: .rounded).bold())
+        }
+        .foregroundStyle(color)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 3)
+        .background(color.opacity(0.12))
+        .clipShape(Capsule())
+        .accessibilityLabel(delta == 0 ? "Same score as yesterday" : "\(delta > 0 ? "Plus" : "Minus") \(abs(delta)) versus yesterday")
+    }
+
+    // Number of core wellness metrics logged for the selected day (0-5).
+    private var loggedCoreCount: Int {
+        let _ = store.dataVersion
+        var n = 0
+        if sel.sleepHours > 0 { n += 1 }
+        if sel.waterGlasses > 0 { n += 1 }
+        if sel.movementMinutes > 0 { n += 1 }
+        if sel.mealsLogged > 0 { n += 1 }
+        if sel.stressLevel > 0 { n += 1 }
+        return n
+    }
+
+    private var completionProgressBadge: some View {
+        let count = loggedCoreCount
+        let isComplete = count == 5
+        return HStack(spacing: 6) {
+            ForEach(0..<5, id: \.self) { idx in
+                Circle()
+                    .fill(idx < count ? summaryAccentColor : NibiTheme.textSecondary.opacity(0.15))
+                    .frame(width: 6, height: 6)
+            }
+            Text(isComplete ? "All 5 logged" : "\(count) of 5 logged")
+                .font(.system(.caption2, design: .rounded).bold())
+                .foregroundStyle(isComplete ? summaryAccentColor : NibiTheme.textSecondary)
+        }
     }
 
     private var summaryAccentColor: Color {
@@ -530,23 +634,315 @@ struct DashboardView: View {
         return "on \(Self.shortDateFormatter.string(from: store.selectedDate))"
     }
 
-    // MARK: - Check-In Prompt
+    // MARK: - Mood Prompt
 
     private var checkInPrompt: some View {
-        VStack(spacing: 12) {
-            Text("How are you today?")
+        VStack(spacing: 16) {
+            Text("How are you feeling today?")
                 .font(.system(.title3, design: .rounded).bold())
                 .foregroundStyle(NibiTheme.textPrimary)
 
-            Text("Take a moment to check in with yourself")
-                .font(.subheadline)
-                .foregroundStyle(NibiTheme.textSecondary)
+            HStack(spacing: 8) {
+                ForEach(MoodType.allCases) { mood in
+                    Button {
+                        withAnimation(.spring(duration: 0.3)) {
+                            store.updateMood(mood)
+                        }
+                    } label: {
+                        VStack(spacing: 6) {
+                            NibiMoodFace(mood: mood, size: 40)
+                            Text(mood.label)
+                                .font(.system(.caption2, design: .rounded).bold())
+                                .foregroundStyle(NibiTheme.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                    }
+                    .buttonStyle(.plain)
+                    .sensoryFeedback(.selection, trigger: sel.moodType == mood)
+                }
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(24)
+        .padding(20)
         .background(NibiTheme.warmGradient.opacity(0.2))
         .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerMD, style: .continuous))
     }
+
+    // MARK: - Catch-Up Pill
+
+    private var missedDaysCount: Int {
+        let _ = store.dataVersion
+        return missedCheckInDays(store: store)
+    }
+
+    private var catchUpPill: some View {
+        Button {
+            showCatchUp = true
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "calendar.badge.clock")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(NibiTheme.primary)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(missedDaysCount) missed \(missedDaysCount == 1 ? "day" : "days")")
+                        .font(.system(.subheadline, design: .rounded).bold())
+                        .foregroundStyle(NibiTheme.textPrimary)
+                    Text("Tap to catch up")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(NibiTheme.textSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(NibiTheme.textSecondary)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(NibiTheme.primary.opacity(0.08))
+            .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerSM, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Quick Log Pill (inline in wellness grid header)
+
+    private var quickLogPill: some View {
+        Button {
+            showQuickLog = true
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "bolt.fill")
+                    .font(.system(size: 10, weight: .bold))
+                Text("Quick Log")
+                    .font(.system(.caption, design: .rounded).bold())
+            }
+            .foregroundStyle(NibiTheme.primary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(NibiTheme.primary.opacity(0.12))
+            .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.impact(flexibility: .soft), trigger: showQuickLog)
+    }
+
+    // MARK: - Weight Section
+
+    private var weightSection: some View {
+        let _ = store.dataVersion
+        let unit = WeightUnit.current
+        let todayKg = sel.weightKg
+        let startEntry = store.startingWeightEntry()
+        let history = store.weightHistory(days: 14)
+        let programDay = currentProgramDay
+        let lastLogDate = store.lastWeightLogDate(before: store.selectedDate)
+
+        return Button {
+            showWeightLog = true
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "scalemass.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(NibiTheme.primary)
+                    Text("Weight")
+                        .font(.system(.subheadline, design: .rounded).bold())
+                        .foregroundStyle(NibiTheme.textPrimary)
+                    if let programDay {
+                        Text("Day \(programDay) / 21")
+                            .font(.system(.caption2, design: .rounded).bold())
+                            .foregroundStyle(NibiTheme.primary)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(NibiTheme.primary.opacity(0.12))
+                            .clipShape(Capsule())
+                    }
+                    Spacer()
+                    if let todayKg {
+                        Text(String(format: "%.1f %@", unit.display(todayKg), unit.label))
+                            .font(.system(.title3, design: .rounded).bold())
+                            .foregroundStyle(NibiTheme.textPrimary)
+                    } else {
+                        Text("Tap to log")
+                            .font(.system(.subheadline, design: .rounded).bold())
+                            .foregroundStyle(NibiTheme.primary)
+                    }
+                }
+
+                if let todayKg, let startEntry, let startingKg = startEntry.weightKg, abs(todayKg - startingKg) > 0.05 {
+                    let deltaKg = todayKg - startingKg
+                    let deltaDisplay = unit.display(abs(deltaKg))
+                    let days = daysBetween(startEntry.date, store.selectedDate)
+                    let timeFragment = days <= 0 ? "today" : (days == 1 ? "in 1 day" : "in \(days) days")
+                    HStack(spacing: 6) {
+                        Image(systemName: deltaKg < 0 ? "arrow.down" : "arrow.up")
+                            .font(.system(size: 11, weight: .bold))
+                        Text(String(format: "%.1f %@ %@", deltaDisplay, unit.label, timeFragment))
+                            .font(.system(.caption, design: .rounded).bold())
+                    }
+                    .foregroundStyle(deltaKg < 0 ? NibiTheme.accent : Color(hex: "EF6461"))
+                }
+
+                if todayKg == nil, let lastLogDate {
+                    Text("Last logged \(Self.lastLoggedFormatter.string(from: lastLogDate))")
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(NibiTheme.textSecondary)
+                }
+
+                if history.count >= 2 {
+                    WeightSparkline(points: history.map(\.kg), color: NibiTheme.primary)
+                        .frame(height: 36)
+                }
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(NibiTheme.surface)
+            .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerMD, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var currentProgramDay: Int? {
+        guard let start = store.programStartDate() else { return nil }
+        let days = daysBetween(start, store.selectedDate) + 1
+        guard days >= 1 && days <= 21 else { return nil }
+        return days
+    }
+
+    private func daysBetween(_ start: Date, _ end: Date) -> Int {
+        let calendar = Calendar.current
+        let s = calendar.startOfDay(for: start)
+        let e = calendar.startOfDay(for: end)
+        return calendar.dateComponents([.day], from: s, to: e).day ?? 0
+    }
+
+    private static let lastLoggedFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "EEE, MMM d"
+        return f
+    }()
+
+    // MARK: - More Wellness Section
+
+    private var moreWellnessSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                withAnimation(.spring(duration: 0.3)) {
+                    moreWellnessExpanded.toggle()
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Text("More Wellness")
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(NibiTheme.textPrimary)
+
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(NibiTheme.textSecondary)
+                        .rotationEffect(.degrees(moreWellnessExpanded ? 0 : -90))
+
+                    Spacer()
+                }
+            }
+            .buttonStyle(.plain)
+
+            if moreWellnessExpanded {
+                VStack(spacing: 12) {
+                    bonusHabitChips(
+                        icon: "wind",
+                        label: "Meditation",
+                        current: sel.meditationMinutes,
+                        color: NibiTheme.meditation,
+                        choices: Self.shortMinuteChoices
+                    ) { store.setMeditation($0) }
+
+                    bonusHabitChips(
+                        icon: "figure.flexibility",
+                        label: "Stretching",
+                        current: sel.stretchMinutes,
+                        color: NibiTheme.stretching,
+                        choices: Self.shortMinuteChoices
+                    ) { store.setStretching($0) }
+
+                    bonusHabitChips(
+                        icon: "book.fill",
+                        label: "Reading",
+                        current: sel.readingMinutes,
+                        color: NibiTheme.reading,
+                        choices: Self.longMinuteChoices
+                    ) { store.setReading($0) }
+
+                    bonusHabitChips(
+                        icon: "eye.fill",
+                        label: "Screen breaks",
+                        current: sel.screenBreaks,
+                        color: NibiTheme.screenBreak,
+                        choices: Self.screenBreakChoices
+                    ) { store.setScreenBreaks($0) }
+                }
+            }
+        }
+        .animation(.spring(duration: 0.3), value: moreWellnessExpanded)
+    }
+
+    private func bonusHabitChips(
+        icon: String,
+        label: String,
+        current: Int,
+        color: Color,
+        choices: [(label: String, value: Int)],
+        onSelect: @escaping (Int) -> Void
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                NibiIcon(name: icon, color: color, size: 18)
+                    .frame(width: 24)
+                Text(label)
+                    .font(.system(.subheadline, design: .rounded).bold())
+                    .foregroundStyle(NibiTheme.textPrimary)
+            }
+
+            HStack(spacing: 6) {
+                ForEach(choices, id: \.value) { choice in
+                    CompactChip(
+                        label: choice.label,
+                        color: color,
+                        isSelected: current == choice.value
+                    ) {
+                        withAnimation(.easeInOut(duration: 0.15)) {
+                            onSelect(choice.value)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(14)
+        .background(color.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: NibiTheme.cornerSM, style: .continuous))
+    }
+
+    private static let shortMinuteChoices: [(label: String, value: Int)] = [
+        ("None", 0),
+        ("5m", 5),
+        ("10m", 10),
+        ("15m", 15),
+        ("20m+", 20)
+    ]
+
+    private static let longMinuteChoices: [(label: String, value: Int)] = [
+        ("None", 0),
+        ("10m", 10),
+        ("20m", 20),
+        ("30m", 30),
+        ("45m+", 45)
+    ]
+
+    private static let screenBreakChoices: [(label: String, value: Int)] = [
+        ("None", 0),
+        ("1-2", 2),
+        ("3-4", 4),
+        ("5+", 5)
+    ]
 
     // MARK: - Heart Rate Banner
 
@@ -628,6 +1024,10 @@ struct DashboardView: View {
                 .buttonStyle(.plain)
 
                 Spacer()
+
+                if wellnessGridExpanded && store.isSelectedDateToday && !isEditingGrid {
+                    quickLogPill
+                }
 
                 if wellnessGridExpanded {
                     Button {
@@ -842,18 +1242,6 @@ struct DashboardView: View {
                 onMinus: { withAnimation(.spring(duration: 0.25)) { store.updateStress(sel.stressLevel - 1) } },
                 onPlus: { withAnimation(.spring(duration: 0.25)) { store.updateStress(sel.stressLevel + 1) } }
             )
-        case .heartRate:
-            WellnessCardView(
-                title: "Heart Rate",
-                value: sel.heartRateLabel,
-                goal: heartRateGoalText,
-                progress: heartRateNormalizedProgress,
-                color: NibiTheme.heartRate,
-                icon: "heart.fill",
-                isEmpty: sel.averageHeartRate == nil && sel.heartRateBPM == nil,
-                onMinus: { syncHeartRate() },
-                onPlus: { syncHeartRate() }
-            )
         case .nutrition:
             WellnessCardView(
                 title: "Nutrition",
@@ -902,24 +1290,6 @@ struct DashboardView: View {
         }
     }
 
-    private var heartRateGoalText: String {
-        if let bpm = sel.averageHeartRate ?? heartRateService.latestBPM {
-            switch bpm {
-            case ..<60: return "Resting zone"
-            case 60..<100: return "Normal range"
-            case 100..<140: return "Elevated"
-            default: return "High — rest soon"
-            }
-        }
-        return "No reading yet"
-    }
-
-    private var heartRateNormalizedProgress: Double {
-        guard let bpm = sel.averageHeartRate ?? heartRateService.latestBPM else { return 0 }
-        let clamped = min(max(Double(bpm), 40), 180)
-        return (clamped - 40) / 140.0
-    }
-
     // MARK: - Sync Heart Rate Button
 
     private var syncHeartRateButton: some View {
@@ -952,12 +1322,17 @@ struct DashboardView: View {
     private var streakBanner: some View {
         let streak = store.currentStreak
         let milestone = StreakMilestone(streak: streak)
+        let isDayOne = streak == 1
 
         return HStack(spacing: 12) {
-            NibiIcon(name: "flame.fill", color: .orange, size: 28)
+            NibiIcon(name: "flame.fill", color: isDayOne ? Color(hex: "FFA94D") : .orange, size: 28)
 
             VStack(alignment: .leading, spacing: 2) {
-                if let milestone {
+                if isDayOne {
+                    Text("Day 1 logged!")
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(NibiTheme.textPrimary)
+                } else if let milestone {
                     Text(milestone.title)
                         .font(.system(.headline, design: .rounded))
                         .foregroundStyle(NibiTheme.textPrimary)
@@ -967,7 +1342,9 @@ struct DashboardView: View {
                         .foregroundStyle(NibiTheme.textPrimary)
                 }
 
-                Text(milestone?.subtitle ?? "Keep the momentum going")
+                Text(isDayOne
+                     ? "Come back tomorrow to start a streak."
+                     : (milestone?.subtitle ?? "Keep the momentum going"))
                     .font(.caption)
                     .foregroundStyle(NibiTheme.textSecondary)
             }
@@ -1289,6 +1666,49 @@ struct DashboardView: View {
 }
 
 // DayScore, WeeklyBar, WellnessRing, HeartBeatIcon moved to DashboardHelpers.swift
+
+struct WeightSparkline: View {
+    let points: [Double]
+    let color: Color
+
+    var body: some View {
+        GeometryReader { geo in
+            let normalized = normalize(points)
+            ZStack {
+                Path { path in
+                    guard normalized.count >= 2 else { return }
+                    let stepX = geo.size.width / CGFloat(normalized.count - 1)
+                    for (idx, value) in normalized.enumerated() {
+                        let x = CGFloat(idx) * stepX
+                        let y = (1 - value) * geo.size.height
+                        if idx == 0 {
+                            path.move(to: CGPoint(x: x, y: y))
+                        } else {
+                            path.addLine(to: CGPoint(x: x, y: y))
+                        }
+                    }
+                }
+                .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+
+                if let last = normalized.last, normalized.count >= 1 {
+                    let x = geo.size.width
+                    let y = (1 - last) * geo.size.height
+                    Circle()
+                        .fill(color)
+                        .frame(width: 6, height: 6)
+                        .position(x: x, y: y)
+                }
+            }
+        }
+    }
+
+    private func normalize(_ values: [Double]) -> [Double] {
+        guard let minV = values.min(), let maxV = values.max(), maxV > minV else {
+            return values.map { _ in 0.5 }
+        }
+        return values.map { ($0 - minV) / (maxV - minV) }
+    }
+}
 
 struct ChatDrawerView: View {
     @Environment(WellnessStore.self) private var store

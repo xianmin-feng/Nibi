@@ -160,6 +160,136 @@ final class WellnessStore {
         save()
     }
 
+    func updateMood(_ mood: MoodType) {
+        let e = ensureEntry(for: selectedDate)
+        e.moodType = mood
+        save()
+    }
+
+    func updateNotes(_ notes: String) {
+        let e = ensureEntry(for: selectedDate)
+        e.notes = notes
+        save()
+    }
+
+    func setMeditation(_ minutes: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.meditationMinutes = max(0, minutes)
+        save()
+    }
+
+    func setStretching(_ minutes: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.stretchMinutes = max(0, minutes)
+        save()
+    }
+
+    func setReading(_ minutes: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.readingMinutes = max(0, minutes)
+        save()
+    }
+
+    func setScreenBreaks(_ count: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.screenBreaks = max(0, count)
+        save()
+    }
+
+    func setWater(_ glasses: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.waterGlasses = max(0, glasses)
+        save()
+    }
+
+    func setSleep(_ hours: Double) {
+        let e = ensureEntry(for: selectedDate)
+        e.sleepHours = max(0, min(hours, 24))
+        save()
+    }
+
+    func setMovement(_ minutes: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.movementMinutes = max(0, minutes)
+        save()
+    }
+
+    func setMeals(_ count: Int) {
+        let e = ensureEntry(for: selectedDate)
+        e.mealsLogged = max(0, min(count, 10))
+        save()
+    }
+
+    func setStress(_ level: Double) {
+        let e = ensureEntry(for: selectedDate)
+        e.stressLevel = max(0, min(level, 10))
+        save()
+    }
+
+    func setWeight(_ kg: Double?) {
+        let e = ensureEntry(for: selectedDate)
+        if let kg, kg > 0 {
+            e.weightKg = kg
+        } else {
+            e.weightKg = nil
+        }
+        save()
+    }
+
+    /// Returns weight entries (date, kg) within the last N days, sorted oldest → newest.
+    func weightHistory(days: Int = 30) -> [(date: Date, kg: Double)] {
+        guard let context = modelContext else { return [] }
+        let calendar = Calendar.current
+        guard let startDate = calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: Date())) else { return [] }
+        let descriptor = FetchDescriptor<WellnessEntry>(
+            predicate: #Predicate { $0.date >= startDate && $0.weightKg != nil },
+            sortBy: [SortDescriptor(\.date, order: .forward)]
+        )
+        let entries = (try? context.fetch(descriptor)) ?? []
+        return entries.compactMap { entry in
+            guard let kg = entry.weightKg else { return nil }
+            return (date: entry.date, kg: kg)
+        }
+    }
+
+    /// Returns the very first (oldest) recorded weight, used as "starting weight".
+    func startingWeightKg() -> Double? {
+        startingWeightEntry()?.weightKg
+    }
+
+    /// Returns the entry containing the very first recorded weight.
+    func startingWeightEntry() -> WellnessEntry? {
+        guard let context = modelContext else { return nil }
+        var descriptor = FetchDescriptor<WellnessEntry>(
+            predicate: #Predicate { $0.weightKg != nil },
+            sortBy: [SortDescriptor(\.date, order: .forward)]
+        )
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first
+    }
+
+    /// Date of the earliest WellnessEntry (any field), used as program Day 1.
+    func programStartDate() -> Date? {
+        guard let context = modelContext else { return nil }
+        var descriptor = FetchDescriptor<WellnessEntry>(
+            sortBy: [SortDescriptor(\.date, order: .forward)]
+        )
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first?.date
+    }
+
+    /// Date of the most recent weigh-in strictly before the given date.
+    func lastWeightLogDate(before date: Date) -> Date? {
+        guard let context = modelContext else { return nil }
+        let start = Calendar.current.startOfDay(for: date)
+        var descriptor = FetchDescriptor<WellnessEntry>(
+            predicate: #Predicate { $0.weightKg != nil && $0.date < start },
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first?.date
+    }
+
     // MARK: - Chat Messages (cached to avoid repeated fetches)
 
     private var _cachedMessages: [ChatMessage]?

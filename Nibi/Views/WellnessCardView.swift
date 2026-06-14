@@ -153,6 +153,20 @@ struct WellnessCardView: View {
         }
         .padding(16)
         .nibiCard()
+        .overlay(alignment: .trailing) {
+            if isInteractive {
+                VStack(spacing: 14) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(color.opacity(flashSide == 1 ? 1.0 : 0.4))
+                    Image(systemName: "minus")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(color.opacity(flashSide == -1 ? 1.0 : 0.4))
+                }
+                .padding(.trailing, 10)
+                .allowsHitTesting(false)
+            }
+        }
         .opacity(isEmpty ? 0.75 : 1.0)
     }
 
