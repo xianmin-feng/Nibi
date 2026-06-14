@@ -48,20 +48,4 @@ struct WidgetData: Codable {
         data.lastUpdated = Date()
         save(data)
     }
-
-    /// Sync widget data from a WellnessEntry (used by AppIntents outside the main app).
-    static func syncFromEntry(_ entry: WellnessEntry) {
-        let data = WidgetData(
-            wellnessScore: entry.wellnessScore,
-            scoreLabel: entry.scoreLabel,
-            waterGlasses: entry.waterGlasses,
-            waterGoal: WellnessEntry.waterGoal,
-            sleepHours: entry.sleepHours,
-            movementMinutes: entry.movementMinutes,
-            stressLevel: entry.stressLevel,
-            moodEmoji: entry.moodType?.label ?? "–",
-            lastUpdated: Date()
-        )
-        save(data)
-    }
 }

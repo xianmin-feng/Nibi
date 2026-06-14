@@ -41,28 +41,4 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_ENTITLEMENTS: Nibi/Nibi.entitlements
     dependencies:
-      - framework: HealthKit.framework
-        implicit: true
-      - target: NibiWidgetExtension
-
-  NibiWidgetExtension:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: NibiWidget
-      - path: NibiShared
-    entitlements:
-      path: NibiWidget/NibiWidget.entitlements
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: "Nibi Widget"
-        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
-        PRODUCT_BUNDLE_IDENTIFIER: com.nibi.app.widget
-        PRODUCT_NAME: NibiWidgetExtension
-        MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: 1
-        TARGETED_DEVICE_FAMILY: "1,2"
-        SWIFT_EMIT_LOC_STRINGS: YES
-        SKIP_INSTALL: YES
-        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+      - sdk: HealthKit.framework

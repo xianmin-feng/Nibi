@@ -97,6 +97,7 @@ class RoutineStore {
     private let supplementsKey = "nibi_supplements"
     private let checkedKey = "nibi_checked_supplements"
     private let checkedDateKey = "nibi_checked_supplements_date"
+    private let supplementSeedMigrationKey = "nibi_supplement_seed_migrated_v1"
 
     init() {
         load()
@@ -159,9 +160,17 @@ class RoutineStore {
     }
 
     private func save() {
+        saveClasses()
+        saveSupplements()
+    }
+
+    private func saveClasses() {
         if let data = try? JSONEncoder().encode(fitnessClasses) {
             UserDefaults.standard.set(data, forKey: classesKey)
         }
+    }
+
+    private func saveSupplements() {
         if let data = try? JSONEncoder().encode(supplements) {
             UserDefaults.standard.set(data, forKey: supplementsKey)
         }
@@ -185,6 +194,13 @@ class RoutineStore {
             supplements = decoded
         } else {
             seedSupplementDefaults()
+        }
+        // One-time migration: a previous bug saved an empty [] for supplements during
+        // the class seed, preventing supplement defaults from ever loading. Re-seed
+        // once for affected installs.
+        if supplements.isEmpty && !UserDefaults.standard.bool(forKey: supplementSeedMigrationKey) {
+            seedSupplementDefaults()
+            UserDefaults.standard.set(true, forKey: supplementSeedMigrationKey)
         }
         if let ids = UserDefaults.standard.stringArray(forKey: checkedKey) {
             checkedSupplements = Set(ids.compactMap { UUID(uuidString: $0) })
@@ -259,7 +275,7 @@ class RoutineStore {
             FitnessClass(name: "HIIT", location: "Barry's Bootcamp", day: .saturday, time: "9:00 AM", icon: "figure.highintensity.intervaltraining", colorHex: "FFD166"),
             FitnessClass(name: "Yoga", location: "Six Yoga", day: .sunday, time: "10:00 AM", icon: "figure.yoga", colorHex: "9F7AEA"),
         ]
-        save()
+        saveClasses()
     }
 
     private func seedSupplementDefaults() {
@@ -271,6 +287,6 @@ class RoutineStore {
             SupplementItem(name: "Fiber", icon: "carrot.fill", colorHex: "ED8936"),
             SupplementItem(name: "Healthy Fats", icon: "drop.fill", colorHex: "5BB8F5"),
         ]
-        save()
+        saveSupplements()
     }
 }

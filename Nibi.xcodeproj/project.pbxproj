@@ -3,334 +3,361 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BA0000010000000000000001 /* NibiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000001 /* NibiApp.swift */; };
-		BA0000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000002 /* ContentView.swift */; };
-		BA0000010000000000000003 /* NibiTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000003 /* NibiTheme.swift */; };
-		BA0000010000000000000004 /* MoodType.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000004 /* MoodType.swift */; };
-		BA0000010000000000000005 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000005 /* ChatMessage.swift */; };
-		BA0000010000000000000006 /* WellnessEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000006 /* WellnessEntry.swift */; };
-		BA0000010000000000000007 /* WellnessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000007 /* WellnessStore.swift */; };
-		BA0000010000000000000008 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000008 /* AIService.swift */; };
-		BA0000010000000000000009 /* NudgeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000009 /* NudgeManager.swift */; };
-		BA000001000000000000000A /* NibiAvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000001000000000000000A /* NibiAvatarView.swift */; };
-		BA000001000000000000000B /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000001000000000000000B /* MessageBubbleView.swift */; };
-		BA000001000000000000000C /* WellnessCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000001000000000000000C /* WellnessCardView.swift */; };
-		BA000001000000000000000D /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000001000000000000000D /* ChatView.swift */; };
-		BA000001000000000000000E /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000001000000000000000E /* DashboardView.swift */; };
-		BA000001000000000000000F /* DailyCheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA000001000000000000000F /* DailyCheckInView.swift */; };
-		BA0000010000000000000010 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000010 /* SettingsView.swift */; };
-		BA0000010000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000011 /* Assets.xcassets */; };
-		BA0000010000000000000012 /* HeartRateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000013 /* HeartRateService.swift */; };
-		BA0000010000000000000013 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000014 /* HealthKit.framework */; settings = {ATTRIBUTES = (Required, ); }; };
-		BA0000010000000000000014 /* CustomIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000016 /* CustomIcons.swift */; };
-		BA0000010000000000000015 /* DateStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000017 /* DateStripView.swift */; };
-		BA0000010000000000000020 /* CustomCardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000020 /* CustomCardStore.swift */; };
-		BA0000010000000000000021 /* AddWellnessCardSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000021 /* AddWellnessCardSheet.swift */; };
-		BA0000010000000000000022 /* MeditationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000022 /* MeditationView.swift */; };
-		BA0000010000000000000023 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000023 /* KeychainHelper.swift */; };
-		BA0000010000000000000024 /* AmbientPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000024 /* AmbientPlayer.swift */; };
-		BA0000010000000000000025 /* DataExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000025 /* DataExportService.swift */; };
-		BA0000010000000000000026 /* RoutineStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000026 /* RoutineStore.swift */; };
-		BA0000010000000000000027 /* MyRoutineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000027 /* MyRoutineView.swift */; };
-		BA0000010000000000000028 /* AchievementBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000028 /* AchievementBadgeView.swift */; };
-		BA0000010000000000000030 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000030 /* OnboardingView.swift */; };
-		BA0000010000000000000031 /* AppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000031 /* AppearanceManager.swift */; };
-		BA0000010000000000000032 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000032 /* WidgetData.swift */; };
-		BA0000010000000000000040 /* Meditation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000040 /* Meditation.mp3 */; };
-		BA0000010000000000000050 /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000050 /* TrendsView.swift */; };
-		BA0000010000000000000051 /* ChatComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000051 /* ChatComponents.swift */; };
-		BA0000010000000000000052 /* DashboardHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000052 /* DashboardHelpers.swift */; };
-		BA0000010000000000000060 /* NibiIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0000010000000000000060 /* NibiIntents.swift */; };
+		0815815CAA71847234632D8F /* CustomIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB6657008B390E3F67DA93D /* CustomIcons.swift */; };
+		09C54779FB74C5BDC08D6440 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19758C317095AD9083E33FBA /* OnboardingView.swift */; };
+		09D11A98CFA7D987C6A66EEA /* WellnessEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A704E68BEB3503899D90BC1 /* WellnessEntry.swift */; };
+		1624F6AEEE0B05D94F244471 /* keys.txt in Resources */ = {isa = PBXBuildFile; fileRef = B482C020E9CBE5725496568B /* keys.txt */; };
+		2130C8F88E7375E5C61DCEFB /* AmbientPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D4FA1F4FA9ABDC1ECC2BCEF /* AmbientPlayer.swift */; };
+		2685DD23C35DF86304804FFD /* WellnessCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0AFDF33198C56937C3726EC /* WellnessCardView.swift */; };
+		27462504D24B4D5E322FEBB7 /* MeditationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B296D040E184A87DA90580 /* MeditationView.swift */; };
+		28F4E24289270B1F5582D026 /* WellnessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FE88CE570486530DA955638 /* WellnessStore.swift */; };
+		2CD26A6F200C94B04B5CEADF /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F19EB795455631B08CFCD0 /* DashboardView.swift */; };
+		2FFD2A4F69320B16C425AECC /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8A13661B446CBB1EEE830D /* MessageBubbleView.swift */; };
+		34E498F704B6DD08EB30C6E1 /* NibiIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D638A806EC092F21B02053F5 /* NibiIntents.swift */; };
+		3FD9E3E42F3BC1BC65EA7BBF /* NibiTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56DFE75891B95FF3C0ABD319 /* NibiTheme.swift */; };
+		4D6FC09DE11B3C4A24651673 /* AddWellnessCardSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECC073EBB2985EE528AD473 /* AddWellnessCardSheet.swift */; };
+		57E5E5CFA38A912DE68C3E09 /* CustomCardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6052EC37430818D9C9B4D20F /* CustomCardStore.swift */; };
+		5B51EFDF08E260415923E0FE /* WidgetData+Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FCBC62707556C62EBD1076 /* WidgetData+Sync.swift */; };
+		63E856564DFDFC5348E6F74F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3AB4540EC9199F841A63937E /* Assets.xcassets */; };
+		6EC182833A13F6889262D56B /* NibiAvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3650F397D8A385307AE7057 /* NibiAvatarView.swift */; };
+		733FBBE23DBE21DB03F35D1F /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C9B9D1E7AD7B872AE4412F /* ChatMessage.swift */; };
+		755BCDEA60E3844A3BE94712 /* Meditation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8796B2CF3A47DAB702562A69 /* Meditation.mp3 */; };
+		7DA085F33F22A61E0B382FF7 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63DD7005CD911BB0ABCB54A2 /* HealthKit.framework */; };
+		86C9BDA5D9625774694FAF49 /* NibiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC459B14A145E90E911278F4 /* NibiApp.swift */; };
+		89641BD4F67E3DE9C2F24DCD /* AppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0D892A71F951317EA9B089 /* AppearanceManager.swift */; };
+		8ED0485FB5EBB83FF171DF02 /* WeightLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABE1BD4F2C67C4B8A0696E6 /* WeightLogSheet.swift */; };
+		9155B037FAC643A20B170570 /* NudgeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7E0C41813BE0EAA9EC0517 /* NudgeManager.swift */; };
+		965609ADFE42BC8295102D18 /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525A9613FFB1BC9545928902 /* TrendsView.swift */; };
+		97C63355152C99C9C0CE7166 /* CatchUpSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1131A50E18BF62A66394DD3 /* CatchUpSheet.swift */; };
+		9B20A9D4FDF1F2148E094CB8 /* AchievementBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F13C2E4D3976C309CE01634 /* AchievementBadgeView.swift */; };
+		A858C09A982FEF3BE1ABC593 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51556695C66568F758130EEF /* AIService.swift */; };
+		ADA4881CE661AC2202E85BD1 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE344ADB7278701EDB0BE5C /* WidgetData.swift */; };
+		ADB6BF123CD498DB56D79051 /* RoutineStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B657E0A43E1F47CE9E3831F /* RoutineStore.swift */; };
+		B0875CC0171833F7D2A2A4A5 /* MyRoutineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47ACC7C41BB4E68D1A497C5D /* MyRoutineView.swift */; };
+		B15EDB8B1CC3B474214BE224 /* DashboardHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06E0A09BD5A22664A666E109 /* DashboardHelpers.swift */; };
+		B6A1EE3DE55FAF8FEFB9DDCE /* DateStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E339F22AC19363D1317DA2 /* DateStripView.swift */; };
+		DA093E645E89C677FC3D2585 /* HeartRateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A731F63CBD3D67FD035E35 /* HeartRateService.swift */; };
+		DDDABD2C31EAE61A3F54A9FB /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193D36B4974E87086A6801A6 /* ChatView.swift */; };
+		DFBE12BE3AE4CCD49AC52879 /* WellnessChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89AA6A0048F72511D6C5ED9 /* WellnessChip.swift */; };
+		DFCB14980C91D259899F31E6 /* DataExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FEE5AB1A5ED5EF8662A9170 /* DataExportService.swift */; };
+		E4342B80A5998CCC1629715A /* ChatComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C86274E1543DF023E7648F /* ChatComponents.swift */; };
+		EB0E33A913BDB3EC9A77DB75 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A3CD7539D58C45B86F2AAB1 /* KeychainHelper.swift */; };
+		EEA9490DDEECEF8A99D5FD28 /* QuickLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7728F966E4591289AF5005EB /* QuickLogSheet.swift */; };
+		F173F7A961F70AD56C0C3C29 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0C5BF5977284D774516F22 /* SettingsView.swift */; };
+		F738ED1F0BD41299E4B18388 /* MoodType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 174359F33596D26B239187C1 /* MoodType.swift */; };
+		FF7E6192FEEA16056086507A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8049B1FD96EB05363328E1 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		FA0000010000000000000001 /* NibiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiApp.swift; sourceTree = "<group>"; };
-		FA0000010000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000003 /* NibiTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiTheme.swift; sourceTree = "<group>"; };
-		FA0000010000000000000004 /* MoodType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodType.swift; sourceTree = "<group>"; };
-		FA0000010000000000000005 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
-		FA0000010000000000000006 /* WellnessEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessEntry.swift; sourceTree = "<group>"; };
-		FA0000010000000000000007 /* WellnessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessStore.swift; sourceTree = "<group>"; };
-		FA0000010000000000000008 /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
-		FA0000010000000000000009 /* NudgeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeManager.swift; sourceTree = "<group>"; };
-		FA000001000000000000000A /* NibiAvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiAvatarView.swift; sourceTree = "<group>"; };
-		FA000001000000000000000B /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
-		FA000001000000000000000C /* WellnessCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessCardView.swift; sourceTree = "<group>"; };
-		FA000001000000000000000D /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
-		FA000001000000000000000E /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
-		FA000001000000000000000F /* DailyCheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCheckInView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000010 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		FA0000010000000000000012 /* Nibi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nibi.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		FA0000010000000000000013 /* HeartRateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateService.swift; sourceTree = "<group>"; };
-		FA0000010000000000000014 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
-		FA0000010000000000000015 /* Nibi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nibi.entitlements; sourceTree = "<group>"; };
-		FA0000010000000000000016 /* CustomIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomIcons.swift; sourceTree = "<group>"; };
-		FA0000010000000000000017 /* DateStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateStripView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000020 /* CustomCardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCardStore.swift; sourceTree = "<group>"; };
-		FA0000010000000000000021 /* AddWellnessCardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddWellnessCardSheet.swift; sourceTree = "<group>"; };
-		FA0000010000000000000022 /* MeditationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000023 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
-		FA0000010000000000000024 /* AmbientPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientPlayer.swift; sourceTree = "<group>"; };
-		FA0000010000000000000025 /* DataExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExportService.swift; sourceTree = "<group>"; };
-		FA0000010000000000000026 /* RoutineStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineStore.swift; sourceTree = "<group>"; };
-		FA0000010000000000000027 /* MyRoutineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyRoutineView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000028 /* AchievementBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBadgeView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000030 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000031 /* AppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceManager.swift; sourceTree = "<group>"; };
-		FA0000010000000000000032 /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WidgetData.swift; path = ../NibiShared/WidgetData.swift; sourceTree = "<group>"; };
-		FA0000010000000000000040 /* Meditation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Meditation.mp3; sourceTree = "<group>"; };
-		FA0000010000000000000050 /* TrendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendsView.swift; sourceTree = "<group>"; };
-		FA0000010000000000000051 /* ChatComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatComponents.swift; sourceTree = "<group>"; };
-		FA0000010000000000000052 /* DashboardHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHelpers.swift; sourceTree = "<group>"; };
-		FA0000010000000000000060 /* NibiIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiIntents.swift; sourceTree = "<group>"; };
+		06E0A09BD5A22664A666E109 /* DashboardHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHelpers.swift; sourceTree = "<group>"; };
+		0A704E68BEB3503899D90BC1 /* WellnessEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessEntry.swift; sourceTree = "<group>"; };
+		10A731F63CBD3D67FD035E35 /* HeartRateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateService.swift; sourceTree = "<group>"; };
+		174359F33596D26B239187C1 /* MoodType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodType.swift; sourceTree = "<group>"; };
+		193D36B4974E87086A6801A6 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		19758C317095AD9083E33FBA /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		20C86274E1543DF023E7648F /* ChatComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatComponents.swift; sourceTree = "<group>"; };
+		3AB4540EC9199F841A63937E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3B657E0A43E1F47CE9E3831F /* RoutineStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineStore.swift; sourceTree = "<group>"; };
+		41FCBC62707556C62EBD1076 /* WidgetData+Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WidgetData+Sync.swift"; sourceTree = "<group>"; };
+		47ACC7C41BB4E68D1A497C5D /* MyRoutineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyRoutineView.swift; sourceTree = "<group>"; };
+		4A3CD7539D58C45B86F2AAB1 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		51556695C66568F758130EEF /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+		525A9613FFB1BC9545928902 /* TrendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendsView.swift; sourceTree = "<group>"; };
+		56DFE75891B95FF3C0ABD319 /* NibiTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiTheme.swift; sourceTree = "<group>"; };
+		5BB6657008B390E3F67DA93D /* CustomIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomIcons.swift; sourceTree = "<group>"; };
+		5FEE5AB1A5ED5EF8662A9170 /* DataExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExportService.swift; sourceTree = "<group>"; };
+		6052EC37430818D9C9B4D20F /* CustomCardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCardStore.swift; sourceTree = "<group>"; };
+		63DD7005CD911BB0ABCB54A2 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		7728F966E4591289AF5005EB /* QuickLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLogSheet.swift; sourceTree = "<group>"; };
+		7D4FA1F4FA9ABDC1ECC2BCEF /* AmbientPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientPlayer.swift; sourceTree = "<group>"; };
+		7FE88CE570486530DA955638 /* WellnessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessStore.swift; sourceTree = "<group>"; };
+		83B296D040E184A87DA90580 /* MeditationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationView.swift; sourceTree = "<group>"; };
+		86E339F22AC19363D1317DA2 /* DateStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateStripView.swift; sourceTree = "<group>"; };
+		8796B2CF3A47DAB702562A69 /* Meditation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Meditation.mp3; sourceTree = "<group>"; };
+		8ABE1BD4F2C67C4B8A0696E6 /* WeightLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightLogSheet.swift; sourceTree = "<group>"; };
+		8ECC073EBB2985EE528AD473 /* AddWellnessCardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddWellnessCardSheet.swift; sourceTree = "<group>"; };
+		8F13C2E4D3976C309CE01634 /* AchievementBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBadgeView.swift; sourceTree = "<group>"; };
+		A77A34AC955BC522664FFB5A /* Nibi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nibi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9C9B9D1E7AD7B872AE4412F /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		AAE344ADB7278701EDB0BE5C /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
+		AB7E0C41813BE0EAA9EC0517 /* NudgeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeManager.swift; sourceTree = "<group>"; };
+		B0AFDF33198C56937C3726EC /* WellnessCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessCardView.swift; sourceTree = "<group>"; };
+		B1131A50E18BF62A66394DD3 /* CatchUpSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatchUpSheet.swift; sourceTree = "<group>"; };
+		B3632BAFDA4C979973D61234 /* Nibi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nibi.entitlements; sourceTree = "<group>"; };
+		B482C020E9CBE5725496568B /* keys.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = keys.txt; sourceTree = "<group>"; };
+		BC459B14A145E90E911278F4 /* NibiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiApp.swift; sourceTree = "<group>"; };
+		D3650F397D8A385307AE7057 /* NibiAvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiAvatarView.swift; sourceTree = "<group>"; };
+		D638A806EC092F21B02053F5 /* NibiIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibiIntents.swift; sourceTree = "<group>"; };
+		DA0D892A71F951317EA9B089 /* AppearanceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceManager.swift; sourceTree = "<group>"; };
+		DC8A13661B446CBB1EEE830D /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
+		DD0C5BF5977284D774516F22 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E89AA6A0048F72511D6C5ED9 /* WellnessChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessChip.swift; sourceTree = "<group>"; };
+		F8F19EB795455631B08CFCD0 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		FE8049B1FD96EB05363328E1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		AA0000010000000000000002 /* Frameworks */ = {
+		3570760D689B7EB9AF6ABADD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BA0000010000000000000013 /* HealthKit.framework in Frameworks */,
+				7DA085F33F22A61E0B382FF7 /* HealthKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		CA0000010000000000000001 = {
+		088CC2E41B2A88EE45524EE9 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				CA0000010000000000000002 /* Nibi */,
-				CA0000010000000000000003 /* Products */,
-				CA0000010000000000000009 /* Frameworks */,
+				63DD7005CD911BB0ABCB54A2 /* HealthKit.framework */,
 			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		CA0000010000000000000002 /* Nibi */ = {
+		12CEC3724D035FCBB8606470 /* Nibi */ = {
 			isa = PBXGroup;
 			children = (
-				FA0000010000000000000015 /* Nibi.entitlements */,
-				FA0000010000000000000001 /* NibiApp.swift */,
-				FA0000010000000000000002 /* ContentView.swift */,
-				CA0000010000000000000004 /* Theme */,
-				CA0000010000000000000005 /* Models */,
-				CA0000010000000000000006 /* Services */,
-				CA0000010000000000000007 /* Views */,
-				CA0000010000000000000008 /* Resources */,
-				FA0000010000000000000032 /* WidgetData.swift */,
+				FE8049B1FD96EB05363328E1 /* ContentView.swift */,
+				B3632BAFDA4C979973D61234 /* Nibi.entitlements */,
+				BC459B14A145E90E911278F4 /* NibiApp.swift */,
+				5FFEE4AAE1F0205631FF59BC /* Models */,
+				5477A9E991D5356E0C4484DD /* Resources */,
+				5294A47C29AED005F4E7AA17 /* Services */,
+				4C79CF383E0A37D981417E14 /* Theme */,
+				FE713FA77D634467657EB0BF /* Views */,
 			);
 			path = Nibi;
 			sourceTree = "<group>";
 		};
-		CA0000010000000000000003 /* Products */ = {
+		4C79CF383E0A37D981417E14 /* Theme */ = {
 			isa = PBXGroup;
 			children = (
-				FA0000010000000000000012 /* Nibi.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		CA0000010000000000000004 /* Theme */ = {
-			isa = PBXGroup;
-			children = (
-				FA0000010000000000000003 /* NibiTheme.swift */,
+				56DFE75891B95FF3C0ABD319 /* NibiTheme.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
 		};
-		CA0000010000000000000005 /* Models */ = {
+		5294A47C29AED005F4E7AA17 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				FA0000010000000000000004 /* MoodType.swift */,
-				FA0000010000000000000005 /* ChatMessage.swift */,
-				FA0000010000000000000006 /* WellnessEntry.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		CA0000010000000000000006 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				FA0000010000000000000007 /* WellnessStore.swift */,
-				FA0000010000000000000008 /* AIService.swift */,
-				FA0000010000000000000009 /* NudgeManager.swift */,
-				FA0000010000000000000013 /* HeartRateService.swift */,
-				FA0000010000000000000020 /* CustomCardStore.swift */,
-				FA0000010000000000000023 /* KeychainHelper.swift */,
-				FA0000010000000000000024 /* AmbientPlayer.swift */,
-				FA0000010000000000000025 /* DataExportService.swift */,
-				FA0000010000000000000026 /* RoutineStore.swift */,
-				FA0000010000000000000031 /* AppearanceManager.swift */,
-				FA0000010000000000000060 /* NibiIntents.swift */,
+				51556695C66568F758130EEF /* AIService.swift */,
+				7D4FA1F4FA9ABDC1ECC2BCEF /* AmbientPlayer.swift */,
+				DA0D892A71F951317EA9B089 /* AppearanceManager.swift */,
+				6052EC37430818D9C9B4D20F /* CustomCardStore.swift */,
+				5FEE5AB1A5ED5EF8662A9170 /* DataExportService.swift */,
+				10A731F63CBD3D67FD035E35 /* HeartRateService.swift */,
+				4A3CD7539D58C45B86F2AAB1 /* KeychainHelper.swift */,
+				D638A806EC092F21B02053F5 /* NibiIntents.swift */,
+				AB7E0C41813BE0EAA9EC0517 /* NudgeManager.swift */,
+				3B657E0A43E1F47CE9E3831F /* RoutineStore.swift */,
+				7FE88CE570486530DA955638 /* WellnessStore.swift */,
+				41FCBC62707556C62EBD1076 /* WidgetData+Sync.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
 		};
-		CA0000010000000000000007 /* Views */ = {
+		5477A9E991D5356E0C4484DD /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				FA000001000000000000000A /* NibiAvatarView.swift */,
-				FA000001000000000000000B /* MessageBubbleView.swift */,
-				FA000001000000000000000C /* WellnessCardView.swift */,
-				FA000001000000000000000D /* ChatView.swift */,
-				FA000001000000000000000E /* DashboardView.swift */,
-				FA000001000000000000000F /* DailyCheckInView.swift */,
-				FA0000010000000000000010 /* SettingsView.swift */,
-				FA0000010000000000000016 /* CustomIcons.swift */,
-				FA0000010000000000000017 /* DateStripView.swift */,
-				FA0000010000000000000021 /* AddWellnessCardSheet.swift */,
-				FA0000010000000000000022 /* MeditationView.swift */,
-				FA0000010000000000000027 /* MyRoutineView.swift */,
-				FA0000010000000000000028 /* AchievementBadgeView.swift */,
-				FA0000010000000000000030 /* OnboardingView.swift */,
-				FA0000010000000000000050 /* TrendsView.swift */,
-				FA0000010000000000000051 /* ChatComponents.swift */,
-				FA0000010000000000000052 /* DashboardHelpers.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		CA0000010000000000000008 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				FA0000010000000000000011 /* Assets.xcassets */,
-				FA0000010000000000000040 /* Meditation.mp3 */,
+				3AB4540EC9199F841A63937E /* Assets.xcassets */,
+				B482C020E9CBE5725496568B /* keys.txt */,
+				8796B2CF3A47DAB702562A69 /* Meditation.mp3 */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		CA0000010000000000000009 /* Frameworks */ = {
+		5FFEE4AAE1F0205631FF59BC /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				FA0000010000000000000014 /* HealthKit.framework */,
+				A9C9B9D1E7AD7B872AE4412F /* ChatMessage.swift */,
+				174359F33596D26B239187C1 /* MoodType.swift */,
+				0A704E68BEB3503899D90BC1 /* WellnessEntry.swift */,
 			);
-			name = Frameworks;
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6F6F8BC73D312EBFB55A0F7A = {
+			isa = PBXGroup;
+			children = (
+				12CEC3724D035FCBB8606470 /* Nibi */,
+				E877A1210E37B90849D8D54F /* NibiShared */,
+				088CC2E41B2A88EE45524EE9 /* Frameworks */,
+				7A6794A922FBA50FEC83EDA6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7A6794A922FBA50FEC83EDA6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A77A34AC955BC522664FFB5A /* Nibi.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E877A1210E37B90849D8D54F /* NibiShared */ = {
+			isa = PBXGroup;
+			children = (
+				AAE344ADB7278701EDB0BE5C /* WidgetData.swift */,
+			);
+			path = NibiShared;
+			sourceTree = "<group>";
+		};
+		FE713FA77D634467657EB0BF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8F13C2E4D3976C309CE01634 /* AchievementBadgeView.swift */,
+				8ECC073EBB2985EE528AD473 /* AddWellnessCardSheet.swift */,
+				B1131A50E18BF62A66394DD3 /* CatchUpSheet.swift */,
+				20C86274E1543DF023E7648F /* ChatComponents.swift */,
+				193D36B4974E87086A6801A6 /* ChatView.swift */,
+				5BB6657008B390E3F67DA93D /* CustomIcons.swift */,
+				06E0A09BD5A22664A666E109 /* DashboardHelpers.swift */,
+				F8F19EB795455631B08CFCD0 /* DashboardView.swift */,
+				86E339F22AC19363D1317DA2 /* DateStripView.swift */,
+				83B296D040E184A87DA90580 /* MeditationView.swift */,
+				DC8A13661B446CBB1EEE830D /* MessageBubbleView.swift */,
+				47ACC7C41BB4E68D1A497C5D /* MyRoutineView.swift */,
+				D3650F397D8A385307AE7057 /* NibiAvatarView.swift */,
+				19758C317095AD9083E33FBA /* OnboardingView.swift */,
+				7728F966E4591289AF5005EB /* QuickLogSheet.swift */,
+				DD0C5BF5977284D774516F22 /* SettingsView.swift */,
+				525A9613FFB1BC9545928902 /* TrendsView.swift */,
+				8ABE1BD4F2C67C4B8A0696E6 /* WeightLogSheet.swift */,
+				B0AFDF33198C56937C3726EC /* WellnessCardView.swift */,
+				E89AA6A0048F72511D6C5ED9 /* WellnessChip.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		DA0000010000000000000001 /* Nibi */ = {
+		13C8D32916F693570C487B86 /* Nibi */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CB0000010000000000000002 /* Build configuration list for PBXNativeTarget "Nibi" */;
+			buildConfigurationList = ECEE6CA7A1D7A37004353595 /* Build configuration list for PBXNativeTarget "Nibi" */;
 			buildPhases = (
-				AA0000010000000000000001 /* Sources */,
-				AA0000010000000000000002 /* Frameworks */,
-				AA0000010000000000000003 /* Resources */,
+				FAA3EDF9183E4F1810958180 /* Sources */,
+				70B864B4027560102BC31075 /* Resources */,
+				3570760D689B7EB9AF6ABADD /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = Nibi;
+			packageProductDependencies = (
+			);
 			productName = Nibi;
-			productReference = FA0000010000000000000012 /* Nibi.app */;
+			productReference = A77A34AC955BC522664FFB5A /* Nibi.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		EA0000010000000000000001 /* Project object */ = {
+		00A8D3A52EA63E4657F2A170 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1540;
-				LastUpgradeCheck = 1540;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
 				TargetAttributes = {
-					DA0000010000000000000001 = {
-						CreatedOnToolsVersion = 15.4;
-					};
 				};
 			};
-			buildConfigurationList = CB0000010000000000000001 /* Build configuration list for PBXProject "Nibi" */;
-			compatibilityVersion = "Xcode 14.0";
+			buildConfigurationList = 1D3B4EF7E52828401712AF0C /* Build configuration list for PBXProject "Nibi" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = CA0000010000000000000001;
-			productRefGroup = CA0000010000000000000003 /* Products */;
+			mainGroup = 6F6F8BC73D312EBFB55A0F7A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7A6794A922FBA50FEC83EDA6 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				DA0000010000000000000001 /* Nibi */,
+				13C8D32916F693570C487B86 /* Nibi */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		AA0000010000000000000003 /* Resources */ = {
+		70B864B4027560102BC31075 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BA0000010000000000000011 /* Assets.xcassets in Resources */,
-				BA0000010000000000000040 /* Meditation.mp3 in Resources */,
+				63E856564DFDFC5348E6F74F /* Assets.xcassets in Resources */,
+				755BCDEA60E3844A3BE94712 /* Meditation.mp3 in Resources */,
+				1624F6AEEE0B05D94F244471 /* keys.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		AA0000010000000000000001 /* Sources */ = {
+		FAA3EDF9183E4F1810958180 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BA0000010000000000000001 /* NibiApp.swift in Sources */,
-				BA0000010000000000000002 /* ContentView.swift in Sources */,
-				BA0000010000000000000003 /* NibiTheme.swift in Sources */,
-				BA0000010000000000000004 /* MoodType.swift in Sources */,
-				BA0000010000000000000005 /* ChatMessage.swift in Sources */,
-				BA0000010000000000000006 /* WellnessEntry.swift in Sources */,
-				BA0000010000000000000007 /* WellnessStore.swift in Sources */,
-				BA0000010000000000000008 /* AIService.swift in Sources */,
-				BA0000010000000000000009 /* NudgeManager.swift in Sources */,
-				BA0000010000000000000012 /* HeartRateService.swift in Sources */,
-				BA000001000000000000000A /* NibiAvatarView.swift in Sources */,
-				BA000001000000000000000B /* MessageBubbleView.swift in Sources */,
-				BA000001000000000000000C /* WellnessCardView.swift in Sources */,
-				BA000001000000000000000D /* ChatView.swift in Sources */,
-				BA000001000000000000000E /* DashboardView.swift in Sources */,
-				BA000001000000000000000F /* DailyCheckInView.swift in Sources */,
-				BA0000010000000000000010 /* SettingsView.swift in Sources */,
-				BA0000010000000000000014 /* CustomIcons.swift in Sources */,
-				BA0000010000000000000015 /* DateStripView.swift in Sources */,
-				BA0000010000000000000020 /* CustomCardStore.swift in Sources */,
-				BA0000010000000000000021 /* AddWellnessCardSheet.swift in Sources */,
-				BA0000010000000000000022 /* MeditationView.swift in Sources */,
-				BA0000010000000000000023 /* KeychainHelper.swift in Sources */,
-				BA0000010000000000000024 /* AmbientPlayer.swift in Sources */,
-				BA0000010000000000000025 /* DataExportService.swift in Sources */,
-				BA0000010000000000000026 /* RoutineStore.swift in Sources */,
-				BA0000010000000000000027 /* MyRoutineView.swift in Sources */,
-				BA0000010000000000000028 /* AchievementBadgeView.swift in Sources */,
-				BA0000010000000000000030 /* OnboardingView.swift in Sources */,
-				BA0000010000000000000031 /* AppearanceManager.swift in Sources */,
-				BA0000010000000000000032 /* WidgetData.swift in Sources */,
-				BA0000010000000000000050 /* TrendsView.swift in Sources */,
-				BA0000010000000000000051 /* ChatComponents.swift in Sources */,
-				BA0000010000000000000052 /* DashboardHelpers.swift in Sources */,
-				BA0000010000000000000060 /* NibiIntents.swift in Sources */,
+				A858C09A982FEF3BE1ABC593 /* AIService.swift in Sources */,
+				9B20A9D4FDF1F2148E094CB8 /* AchievementBadgeView.swift in Sources */,
+				4D6FC09DE11B3C4A24651673 /* AddWellnessCardSheet.swift in Sources */,
+				2130C8F88E7375E5C61DCEFB /* AmbientPlayer.swift in Sources */,
+				89641BD4F67E3DE9C2F24DCD /* AppearanceManager.swift in Sources */,
+				97C63355152C99C9C0CE7166 /* CatchUpSheet.swift in Sources */,
+				E4342B80A5998CCC1629715A /* ChatComponents.swift in Sources */,
+				733FBBE23DBE21DB03F35D1F /* ChatMessage.swift in Sources */,
+				DDDABD2C31EAE61A3F54A9FB /* ChatView.swift in Sources */,
+				FF7E6192FEEA16056086507A /* ContentView.swift in Sources */,
+				57E5E5CFA38A912DE68C3E09 /* CustomCardStore.swift in Sources */,
+				0815815CAA71847234632D8F /* CustomIcons.swift in Sources */,
+				B15EDB8B1CC3B474214BE224 /* DashboardHelpers.swift in Sources */,
+				2CD26A6F200C94B04B5CEADF /* DashboardView.swift in Sources */,
+				DFCB14980C91D259899F31E6 /* DataExportService.swift in Sources */,
+				B6A1EE3DE55FAF8FEFB9DDCE /* DateStripView.swift in Sources */,
+				DA093E645E89C677FC3D2585 /* HeartRateService.swift in Sources */,
+				EB0E33A913BDB3EC9A77DB75 /* KeychainHelper.swift in Sources */,
+				27462504D24B4D5E322FEBB7 /* MeditationView.swift in Sources */,
+				2FFD2A4F69320B16C425AECC /* MessageBubbleView.swift in Sources */,
+				F738ED1F0BD41299E4B18388 /* MoodType.swift in Sources */,
+				B0875CC0171833F7D2A2A4A5 /* MyRoutineView.swift in Sources */,
+				86C9BDA5D9625774694FAF49 /* NibiApp.swift in Sources */,
+				6EC182833A13F6889262D56B /* NibiAvatarView.swift in Sources */,
+				34E498F704B6DD08EB30C6E1 /* NibiIntents.swift in Sources */,
+				3FD9E3E42F3BC1BC65EA7BBF /* NibiTheme.swift in Sources */,
+				9155B037FAC643A20B170570 /* NudgeManager.swift in Sources */,
+				09C54779FB74C5BDC08D6440 /* OnboardingView.swift in Sources */,
+				EEA9490DDEECEF8A99D5FD28 /* QuickLogSheet.swift in Sources */,
+				ADB6BF123CD498DB56D79051 /* RoutineStore.swift in Sources */,
+				F173F7A961F70AD56C0C3C29 /* SettingsView.swift in Sources */,
+				965609ADFE42BC8295102D18 /* TrendsView.swift in Sources */,
+				8ED0485FB5EBB83FF171DF02 /* WeightLogSheet.swift in Sources */,
+				2685DD23C35DF86304804FFD /* WellnessCardView.swift in Sources */,
+				DFBE12BE3AE4CCD49AC52879 /* WellnessChip.swift in Sources */,
+				09D11A98CFA7D987C6A66EEA /* WellnessEntry.swift in Sources */,
+				28F4E24289270B1F5582D026 /* WellnessStore.swift in Sources */,
+				5B51EFDF08E260415923E0FE /* WidgetData+Sync.swift in Sources */,
+				ADA4881CE661AC2202E85BD1 /* WidgetData.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		DB0000010000000000000001 /* Debug */ = {
+		355C18F2E5E8829A0B7AE1F3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -360,14 +387,13 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -376,25 +402,83 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 5.9;
 			};
 			name = Debug;
 		};
-		DB0000010000000000000002 /* Release */ = {
+		39CBCC8AE2445AD27CA13DCA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Nibi/Nibi.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Nibi;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate to provide personalized wellness insights and track your daily health.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Nibi does not write health data.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nibi.app;
+				PRODUCT_NAME = Nibi;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FB0A910B879D44CA023614C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Nibi/Nibi.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Nibi;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate to provide personalized wellness insights and track your daily health.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Nibi does not write health data.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nibi.app;
+				PRODUCT_NAME = Nibi;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FD301C828F0773A6943C4E2E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -424,8 +508,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -434,102 +517,38 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_VERSION = 5.0;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		DB0000010000000000000003 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Nibi/Nibi.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = YA87GEH8U2;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Nibi;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate, steps, sleep, exercise time, and mindful minutes to automatically track your daily wellness.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Nibi does not write health data.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.nibi.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		DB0000010000000000000004 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Nibi/Nibi.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = YA87GEH8U2;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Nibi;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Nibi reads your heart rate, steps, sleep, exercise time, and mindful minutes to automatically track your daily wellness.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Nibi does not write health data.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.nibi.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CB0000010000000000000001 /* Build configuration list for PBXProject "Nibi" */ = {
+		1D3B4EF7E52828401712AF0C /* Build configuration list for PBXProject "Nibi" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DB0000010000000000000001 /* Debug */,
-				DB0000010000000000000002 /* Release */,
+				355C18F2E5E8829A0B7AE1F3 /* Debug */,
+				FD301C828F0773A6943C4E2E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		CB0000010000000000000002 /* Build configuration list for PBXNativeTarget "Nibi" */ = {
+		ECEE6CA7A1D7A37004353595 /* Build configuration list for PBXNativeTarget "Nibi" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DB0000010000000000000003 /* Debug */,
-				DB0000010000000000000004 /* Release */,
+				FB0A910B879D44CA023614C5 /* Debug */,
+				39CBCC8AE2445AD27CA13DCA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = EA0000010000000000000001 /* Project object */;
+	rootObject = 00A8D3A52EA63E4657F2A170 /* Project object */;
 }

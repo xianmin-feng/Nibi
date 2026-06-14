@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "DA0000010000000000000001"
+               BlueprintIdentifier = "13C8D32916F693570C487B86"
                BuildableName = "Nibi.app"
                BlueprintName = "Nibi"
                ReferencedContainer = "container:Nibi.xcodeproj">
@@ -45,7 +45,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "DA0000010000000000000001"
+            BlueprintIdentifier = "13C8D32916F693570C487B86"
             BuildableName = "Nibi.app"
             BlueprintName = "Nibi"
             ReferencedContainer = "container:Nibi.xcodeproj">
@@ -74,7 +74,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "DA0000010000000000000001"
+            BlueprintIdentifier = "13C8D32916F693570C487B86"
             BuildableName = "Nibi.app"
             BlueprintName = "Nibi"
             ReferencedContainer = "container:Nibi.xcodeproj">
