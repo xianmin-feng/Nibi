@@ -44,22 +44,17 @@ struct ContentView: View {
                 .tabItem { Label("Chat", systemImage: "message.fill") }
                 .tag(1)
 
-            DailyCheckInView()
-                .toolbarBackground(.visible, for: .tabBar)
-                .tabItem { Label("Check-In", systemImage: "heart.fill") }
-                .tag(2)
-
             MeditationView()
                 .toolbarBackground(Color(hex: "1A1630"), for: .tabBar)
                 .toolbarBackground(.visible, for: .tabBar)
                 .toolbarColorScheme(.dark, for: .tabBar)
                 .tabItem { Label("Breathe", systemImage: "wind") }
-                .tag(3)
+                .tag(2)
 
             SettingsView()
                 .toolbarBackground(.visible, for: .tabBar)
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
-                .tag(4)
+                .tag(3)
         }
         .tint(NibiTheme.primary)
     }
