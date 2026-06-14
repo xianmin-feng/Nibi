@@ -19,6 +19,7 @@ final class WellnessEntry {
     var readingMinutes: Int = 0
     var screenBreaks: Int = 0
     var notes: String
+    var weightKg: Double? = nil
 
     init(
         id: UUID = UUID(),
